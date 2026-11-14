@@ -1,0 +1,28 @@
+.mars3d-root{position:absolute;inset:0;overflow:hidden;background:#09131d;color:#e4eff9}
+.mars3d-canvas{position:absolute;inset:0}
+.mars3d-canvas canvas{display:block;width:100%;height:100%;touch-action:none}
+.mars3d-loading{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);border:1px solid #43627c;background:#10283bdc;padding:15px 21px;border-radius:10px;color:#ffe0b8;font-size:13px;max-width:80%}
+.mars3d-toolbar{position:absolute;left:14px;bottom:48px;width:min(285px,45%);background:#0a1b2aee;border:1px solid #4a697f;border-radius:12px;padding:12px;z-index:4;box-shadow:0 15px 45px #0006}
+.mars3d-mode-row{display:flex;gap:5px}
+.mars3d-mode-row button{margin:0;padding:9px 6px;border:1px solid #36506a;background:#132a3d;font-size:11px;border-radius:6px;flex:1;min-width:0}
+.mars3d-mode-row button.active{background:#245c7d;border-color:#80c7fa}
+.mars3d-slider{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;font-size:12px;color:#b9cedb}
+.mars3d-slider input{width:100%;accent-color:#ffae64}
+.mars3d-show{display:flex;align-items:center;gap:8px;font-size:12px;color:#cddde7;margin-top:8px}
+.mars3d-show input{accent-color:#69d7fb}
+.mars3d-reset{width:100%;padding:7px;margin:9px 0 0;background:#1e3c54;font-size:11px}
+.mars3d-footnote{position:absolute;right:12px;bottom:12px;max-width:53%;font-size:10px;line-height:1.45;color:#c3d1dd;background:#091723c9;padding:8px 11px;border-radius:6px;z-index:3}
+.mars3d-return{position:absolute;right:13px;top:13px;width:auto;margin:0;padding:9px 12px;border:1px solid #ffb264;background:#52371f;color:#ffdfb6;font-size:12px;z-index:6}
+.mars-map-stage .mars3d-root{z-index:2}
+.mars-v6 .mars-map-stage .mission-view-toggle{position:absolute;z-index:7;top:84px;left:58px;width:auto;margin:0;border:1px solid #74b8d8;padding:9px 14px;border-radius:7px;background:#134966;color:#e5f5ff;font-size:12px}
+.mars-v6 .mars-map-stage .mission-view-toggle:hover{filter:brightness(1.2)}
+.mars-v6 .mars-map-stage.is-3d .mission-cursor,.mars-v6 .mars-map-stage.is-3d .legend{display:none}
+.mars-v6 .mars-map-stage.is-3d .mission-map-top{display:none}
+.mars-v6 .mars-map-stage.is-3d .mission-view-toggle{top:14px;left:58px}
+.mars-v6 .mars-map-section{display:flex;flex-direction:column}
+.mars-v6 .mars-map-stage{position:relative;flex:1;min-height:0;height:auto}
+.mars-v6 .mars-map-stage .map{position:absolute;inset:0}
+.mars-v6 .mars-bottom-panel{flex:0 0 auto;max-height:42%;overflow:auto}
+.mars-v6 .mars-map-section.mars-profile-is-open .mars-map-stage{min-height:42%}
+.mars-v6 .mars-map-section:not(.mars-profile-is-open) .mars-map-stage{min-height:75%}
+@media(max-width:900px){.mars3d-toolbar{width:240px;max-width:75%;bottom:40px}.mars3d-footnote{display:none}.mars-v6 .mars-map-stage .mission-view-toggle{top:78px;left:15px}}

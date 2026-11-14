@@ -1,0 +1,65 @@
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#e8eff8;background:#101720}*{box-sizing:border-box}body{margin:0}header{display:flex;align-items:center;justify-content:space-between;background:#172436;border-bottom:1px solid #33475b;padding:16px 24px}header b{font-size:23px;letter-spacing:2px}header span{display:block;color:#9ac4df;font-size:11px;letter-spacing:2px;margin-top:2px}header small{color:#b6c5d5}main{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:calc(100vh - 76px)}aside{padding:22px;background:#172230;border-right:1px solid #34495d}h2{font-size:18px;margin:0 0 12px}h3{margin:25px 0 12px;font-size:15px}p{color:#a9bac9;font-size:13px;line-height:1.5}.coord{background:#233244;padding:12px;margin:10px 0;border-radius:7px;display:flex;flex-direction:column;gap:6px}.coord span{color:#aabbd0;font-size:12px}.coord strong{font-size:13px}button{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:7px;background:#2589bc;color:white;font-size:14px;font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#34485b}.error{color:#ffb0b0;background:#472e35;padding:9px;border-radius:6px}.route{cursor:pointer;padding:12px;margin:8px 0;border:1px solid #384b61;border-radius:7px;display:grid;grid-template-columns:1fr auto;gap:5px;font-size:13px}.route.active{border-color:#70b6e0;background:#26374a}.route small{grid-column:1/3;color:#aabbcd}.muted{opacity:.7}.notice{border-top:1px solid #364a5e;padding-top:13px;margin-top:24px}section{position:relative;min-height:650px;background:#29333d}.map{position:absolute;inset:0}.legend{position:absolute;bottom:16px;left:16px;display:flex;flex-wrap:wrap;gap:12px;background:#152130e8;padding:12px 16px;border-radius:7px;font-size:12px;pointer-events:none}.legend span{display:flex;align-items:center;gap:5px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px}.green{background:#278c58}.yellow{background:#e4c047}.orange{background:#e98933}.red{background:#c64141}@media(max-width:750px){main{grid-template-columns:1fr}aside{order:2}section{order:1;min-height:58vh}header{padding:12px}header small{display:none}}
+
+/* MARS NAV V5 / MISSION CONTROL — alcance: apariencia, HUD y panel retráctil */
+:root { color-scheme:dark; font-family:Inter,Segoe UI,system-ui,sans-serif; background:#09111b; }
+.mars-v5 { min-height:100vh; background:#09111b; }
+.mission-header { height:72px; padding:12px 24px; background:#0d1926; border-bottom:1px solid #2a4255; }
+.mission-brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { width:42px;height:42px; border:1px solid #f3a34d; background:#3b2a20; border-radius:12px; color:#ffbc6e; display:grid;place-items:center; font-size:26px;font-weight:900; letter-spacing:-3px; }
+.mission-brand b { font-size:23px; line-height:1; }
+.mission-brand span:not(.brand-mark) { margin-top:5px; color:#87a9c2; letter-spacing:1.4px; }
+.mission-head-right { display:flex; align-items:center; gap:22px; font-size:11px; color:#91a8b8; }
+.mission-status { font-family:monospace; color:#a7e9bf; white-space:nowrap; }
+.mission-status i { display:inline-block; width:7px;height:7px; background:#53d58b; border-radius:50%; margin-right:7px; box-shadow:0 0 10px #36bd7f; }
+.mission-tag { border:1px solid #2e4459; border-radius:5px; padding:9px 12px; letter-spacing:1px; }
+.mission-ribbon { display:flex;justify-content:space-between;gap:15px; flex-wrap:wrap; background:#0b1721; border-bottom:1px solid #233a4c; color:#8eabbf; font-size:10px; font-weight:700; letter-spacing:1.2px; padding:9px 23px; }
+.mission-ribbon-warning { color:#eabb7c; }
+.mars-v5 main { min-height:calc(100vh - 103px); transition:grid-template-columns .18s ease; }
+.mars-v5 main.sidebar-open { grid-template-columns:350px minmax(0,1fr); }
+.mars-v5 main.sidebar-closed { grid-template-columns:0 minmax(0,1fr); }
+.mars-v5 main.sidebar-closed aside { padding:0; overflow:hidden; border:0; }
+.mars-v5 aside { min-width:0; background:#101e2c; overflow-y:auto; max-height:calc(100vh - 103px); border-right:1px solid #30485c; padding:20px 22px; }
+.sidebar-caption { color:#f5ad62;letter-spacing:1.7px;font-size:10px;font-weight:800;margin-bottom:8px; }
+.mars-v5 aside h2 { font-size:20px; }
+.mars-v5 aside h3 { border-top:1px solid #294054;padding-top:18px;color:#e5eef8;font-size:13px;text-transform:uppercase;letter-spacing:1px; }
+.mars-v5 aside .coord { background:#172c3f; border:1px solid #2b465c; }
+.mars-v5 aside button:not(.mars-layer-button) { transition:filter .15s; }
+.mars-v5 aside button:hover:not(:disabled) { filter:brightness(1.14); }
+.mars-v5 .mars-map-section { height:calc(100vh - 103px); min-height:580px; background:#101a25; }
+.mars-v5 .mars-map-stage { background:#1a2630; }
+.mars-v5 .mars-map-stage::after { content:''; position:absolute;inset:0;pointer-events:none; box-shadow:inset 0 0 85px #0005; z-index:1; }
+.mission-sidebar-toggle { position:absolute;top:14px;left:12px;z-index:5;width:36px;height:36px;margin:0;padding:0;border-radius:8px;border:1px solid #587389;background:#0e2338dd;color:#d9ecfa;font-size:26px;line-height:1; }
+.mission-map-top { position:absolute;z-index:3;top:14px;left:58px;padding:12px 16px;background:#091723dc;border:1px solid #425a6b;border-radius:9px;display:flex;flex-direction:column;gap:4px;pointer-events:none;backdrop-filter:blur(8px); }
+.mission-map-top strong { font-size:16px;letter-spacing:1px;color:#f3f7fc; }
+.mission-map-kicker { color:#f6b76e;font-size:10px;font-weight:700;letter-spacing:1.5px; }
+.mission-map-top small { color:#9cbbc9;font-size:10px; }
+.mission-hud { position:absolute;top:14px;right:15px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(85px,1fr));max-width:min(580px,55%);gap:7px;pointer-events:none; }
+.mission-hud>div { padding:11px 12px;border:1px solid #466075;border-radius:8px; background:#0a1824dc;backdrop-filter:blur(8px); min-width:0; }
+.mission-hud span { color:#99b3c5;font-size:9px;letter-spacing:1px;display:block;white-space:nowrap; }
+.mission-hud strong { color:#f8fbff;font-size:19px;line-height:1.6;white-space:nowrap; }
+.mission-hud strong small {font-size:11px;font-weight:500;color:#b4cde0;}
+.mission-cursor { position:absolute;z-index:4;right:16px;bottom:16px;pointer-events:none;font-size:10px;letter-spacing:1px;color:#d2e2ef;background:#071624d9;border:1px solid #486176;border-radius:6px;padding:9px 11px;font-family:monospace; }
+.mission-cursor span { color:#59d5a0; margin-left:10px; }
+.mars-v5 .legend { z-index:4;bottom:15px;left:15px;backdrop-filter:blur(8px); }
+.mars-v5 .route { background:#142637; }
+.mars-v5 .route.active { border-color:#76bbec; background:#20394e; box-shadow:inset 3px 0 0 #76bbec; }
+.mars-v5 .mars-bottom-panel { border-top:1px solid #425c71; }
+@media(max-width:1350px) { .mission-hud { grid-template-columns:repeat(2,minmax(110px,1fr)); max-width:270px; } .mission-map-top strong { font-size:13px; } }
+@media(max-width:900px) { .mission-tag,.mission-ribbon span:nth-child(3){display:none;} .mars-v5 main.sidebar-open { grid-template-columns:290px minmax(0,1fr); } .mission-hud { top:91px;right:8px; } .mission-map-top { top:10px;left:55px; } }
+@media(max-width:750px) { .mars-v5 main.sidebar-open { display:flex;flex-direction:column; } .mars-v5 main.sidebar-closed { display:flex;flex-direction:column; } .mars-v5 main.sidebar-open aside { order:2;max-height:none;width:100%; } .mars-v5 main.sidebar-closed aside { display:none; } .mars-v5 .mars-map-section { order:1;height:65vh;min-height:560px; } .mission-header { height:66px;padding:8px 12px; } .mission-brand b {font-size:18px;} .mission-head-right {display:none;} .mission-ribbon { padding:8px 10px; } .mission-hud { top:auto;bottom:65px;left:10px;right:10px;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr)); } .mission-hud>div {padding:8px;} .mission-hud strong {font-size:13px;} .mission-hud span{font-size:8px;} .mission-cursor{display:none;} }
+
+
+/* MARS NAV V6.1 — métricas en barra lateral, visor libre de HUD */
+.mars-v61 .mission-hud { display:none !important; }
+.mars-v61 .mission-summary-side { border:1px solid #36516a; background:#182c40; border-radius:11px; padding:13px; margin:10px 0 20px; }
+.mars-v61 .mission-summary-route { display:flex; flex-direction:column; gap:5px; margin-bottom:12px; }
+.mars-v61 .mission-summary-route span,.mars-v61 .mission-summary-grid span { color:#9cb6ca; font-size:10px; letter-spacing:.4px; }
+.mars-v61 .mission-summary-route strong { font-size:19px; letter-spacing:.6px; overflow-wrap:anywhere; }
+.mars-v61 .mission-summary-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.mars-v61 .mission-summary-grid>div { background:#0d2031; padding:10px; border-radius:8px; border:1px solid #2b455d; display:flex; flex-direction:column; gap:4px; min-width:0; }
+.mars-v61 .mission-summary-grid strong { font-size:16px; color:#f3f8ff; }
+.mars-v61 .mission-summary-side>small {display:block;margin-top:10px;color:#93b1c4;}
+.mars-v61 .mission-return-2d { position:absolute; z-index:12; top:14px; left:65px; width:auto; margin:0; padding:10px 15px; border:1px solid #f7b274; border-radius:8px; background:#2c2119f2; color:#ffe3c7; font-size:13px; font-weight:700; box-shadow:0 6px 18px #0005; }
+.mars-v61 .mission-return-2d:hover,.mars-v61 .mission-return-2d:focus-visible { background:#65401e; outline:2px solid #ffce89; }
+.mars-v61 .mars-map-stage.is-3d .mission-map-top { display:none !important; }
+@media(max-width:700px){ .mars-v61 .mission-return-2d{top:12px;left:55px;padding:9px 10px;font-size:11px;} }

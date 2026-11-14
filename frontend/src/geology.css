@@ -1,0 +1,9 @@
+/* USGS SIM3464: overlay discreto y ficha fuera del mapa. */
+.geology-toggle-row { display:flex; flex-direction:column; gap:7px; margin-top:10px; padding:11px; border:1px solid rgba(243,177,74,.28); background:rgba(10,25,40,.5); border-radius:9px; }
+.geology-switch {display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:#e3eaf4;cursor:pointer;}
+.geology-switch input {accent-color:#f3b14a;cursor:pointer;}
+.geology-toggle-row small {color:#9db2c7;font-size:11px;line-height:1.4;}
+.geology-info-card {display:flex;flex-direction:column;gap:7px;padding:14px;background:#142c40;border:1px solid #36536c;border-radius:9px;margin-bottom:15px;color:#e4edf7;}
+.geology-info-card strong {font-size:19px;color:#f3b14a;}
+.geology-info-card span {font-size:12px;line-height:1.5;}
+.geology-info-card small {color:#9db2c7;font-size:11px;line-height:1.4;}

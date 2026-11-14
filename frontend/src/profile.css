@@ -1,0 +1,31 @@
+/* MARS NAV V4 - visor y perfil amplio */
+.mars-map-section { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - 78px); min-height: 650px; overflow: hidden; }
+.mars-map-stage { position: relative; flex: 1 1 auto; min-height: 250px; }
+.mars-map-stage .map { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
+.mars-map-stage .legend { position: absolute; left: 14px; bottom: 14px; }
+.mars-bottom-panel { position: relative; z-index: 2; flex: 0 0 auto; background: #132235; border-top: 1px solid #415a70; }
+.mars-bottom-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 0; padding: 12px 20px; border: none; border-radius: 0; background: #1c3145; font-size: 14px; color: #eef6ff; text-align: left; }
+.mars-bottom-toggle:hover { background: #28475e; }
+.mars-profile-expanded { padding: 12px 20px 14px; max-height: min(370px, 48vh); overflow-y: auto; }
+.mars-profile-summary { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 12px; color: #c5d7e7; }
+.mars-profile-summary strong { font-size: 14px; color: #f0f7ff; }
+.mars-profile-summary span { white-space: nowrap; }
+.mars-profile-svg { display: block; width: 100%; height: auto; max-height: 235px; margin-top: 8px; border: 1px solid #294157; border-radius: 7px; background: #0f2031; cursor: crosshair; touch-action: pan-y; }
+.mars-profile-readout { min-height: 20px; margin: 7px 0; font-size: 12px; color: #b8d8ed; }
+.mars-profile-disclaimer { color: #a6bfd2; font-size: 10px; line-height: 1.5; }
+.mars-profile-status { padding: 20px; color: #c5d7e7; }
+.mars-profile-error { color: #ffacac; }
+.mars-layer-panel { padding: 13px; border: 1px solid #34465b; border-radius: 9px; background: #202f41; }
+.mars-layer-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.mars-layer-modes .mars-layer-button { margin: 0; width: 100%; padding: 9px 3px; background: #172333; border: 1px solid #3b5068; color: #c8d8ea; font-size: 11px; border-radius: 6px; }
+.mars-layer-modes .mars-layer-button.is-active { background: #174d70; border-color: #38bdf8; color: #fff; }
+.mars-opacity-control { margin-top: 12px; }
+.mars-opacity-heading { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 7px; }
+.mars-opacity-control input { width: 100%; accent-color: #38bdf8; }
+.mars-layer-note { display: block; color: #a7b8cd; font-size: 11px; margin-top: 12px; }
+.mars-route-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; grid-column: 1 / -1; }
+.mars-risk-bar { display: flex; width: 100%; height: 8px; grid-column: 1 / -1; overflow: hidden; border-radius: 6px; margin-top: 8px; }
+.mars-risk-1 { background: #278c58; } .mars-risk-2 { background: #e4c047; } .mars-risk-3 { background: #e98933; }
+.mars-route-visibility { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; color: #cbd5e1; font-size: 12px; cursor: pointer; padding-top: 5px; }
+.mars-route-visibility input { accent-color: #38bdf8; }
+@media (max-width: 750px) { .mars-map-section { height: 70vh; min-height: 550px; } .mars-profile-expanded { max-height: 260px; } .mars-bottom-toggle { padding: 10px 12px; } }
