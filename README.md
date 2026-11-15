@@ -13,11 +13,13 @@ MARS NAV is **not** a certified navigation system or rover/EVA safety tool.
 
 ## Project demonstration
 
+**LIVE INTERACTIVE DEMO:** https://mars-nav-nu.vercel.app/v9.html
+
 - **Video (30 seconds):** https://youtu.be/u02tQv4n-oc
 - **Presentation (7 slides):** https://docs.google.com/presentation/d/1Sfpci2Pmu8rDHaU8aNtAtx3a4AN-NCBt/edit
 - **Source code:** https://github.com/stefano-tg/MARS-NAV
 
-The video shows a recording of the working application. The app itself is **not publicly hosted**; the repository contains its code and instructions to run it locally.
+The video shows a recording of the working application. The application is publicly available at https://mars-nav-nu.vercel.app/v9.html; the repository contains its code and instructions to run it locally.
 
 ## Key features
 
