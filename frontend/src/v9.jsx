@@ -6,7 +6,7 @@ import VectorLayer from 'ol/layer/Vector.js';import VectorSource from 'ol/source
 import GeoJSON from 'ol/format/GeoJSON.js';import Feature from 'ol/Feature.js';import Point from 'ol/geom/Point.js';import LineString from 'ol/geom/LineString.js';
 import{Style,Stroke,Fill,Circle as CircleStyle}from'ol/style.js';
 import'ol/ol.css';import './v7.css';import './v8.css';import './v9.css';import TerrainCTXV9 from './TerrainCTXV9.jsx';
-const API='http://127.0.0.1:8000';const COLORS={corta:'#36e5ed',equilibrada:'#4068ff',conservadora:'#ff4fc3'};
+const API=import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';const COLORS={corta:'#36e5ed',equilibrada:'#4068ff',conservadora:'#ff4fc3'};
 const NAMES={corta:'Corta',equilibrada:'Equilibrada',conservadora:'Conservadora'};
 const toMap=(p,rows)=>[p.col+.5,rows-p.row-.5];
 const EQUIPMENT={navcam:{name:'Cámara de navegación',mass:1.2},spectrometer:{name:'Espectrómetro conceptual',mass:2.8},sampling:{name:'Kit de muestreo',mass:3.5},comms:{name:'Equipo de comunicaciones',mass:1.4},solar:{name:'Panel solar desplegable',mass:4.5},thermal:{name:'Protección térmica',mass:2.2}};
