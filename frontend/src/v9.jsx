@@ -1,3 +1,4 @@
+import MultiLineString from 'ol/geom/MultiLineString.js';
 import ResearchProfile from './ResearchProfile.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import{createRoot}from'react-dom/client';
@@ -32,6 +33,35 @@ function App(){
  const [duration,setDuration]=useState(12),[payload,setPayload]=useState(5),[brief,setBrief]=useState('Reconocimiento topográfico y observación científica del terreno');
  const [stopsInfo,setStopsInfo]=useState({}),[missionId,setMissionId]=useState('JEZERO-CTX-001');
  const job=useRef(0);
+ const [reference,setReference]=useState(null),[refVisible,setRefVisible]=useState(true);
+ const [mapNotice,setMapNotice]=useState('');
+ const activeRef=reference&&refVisible?reference:null;
+ async function loadJPL(key){
+   if(pointsRef.current.length||pointBusyRef.current)return;
+   pointBusyRef.current=true;setPointBusy(true);
+   try{
+     const response=await fetch('/maps/perseverance.json');
+     if(!response.ok)throw Error('Traza JPL no disponible.');
+     const ref=(await response.json())[key];
+     setReference(ref);setRefVisible(true);setVehicle('science');setSelected('equilibrada');
+     setPenalizeAeb(false);setPoints(ref.cells.map(([row,col])=>({row,col})));
+     setVisible({corta:false,equilibrada:true,conservadora:false});
+     changeMapAction('route');
+   }catch(e){setError(e.message)}
+   finally{pointBusyRef.current=false;setPointBusy(false)}
+ }
+ function fitMap(regional=false){
+   const map=mapRef.current;
+   if(!map||!meta)return;
+   const extent=regional||!points.length?[0,0,meta.cols,meta.rows]:sourceRef.current.getExtent();
+   if(!extent.every(Number.isFinite))return;
+   map.getView().fit(extent,{size:map.getSize(),padding:[75,48,60,48],maxZoom:17});
+ }
+ useEffect(()=>{
+   if(reference&&(points.length!==2||points.some((p,i)=>p.row!==reference.cells[i][0]||p.col!==reference.cells[i][1])))
+     setReference(null);
+ },[points,reference]);
+
  const [gear,setGear]=useState(['navcam','comms']),[showGeology,setShowGeology]=useState(false),[geologyCount,setGeologyCount]=useState(0),[geoSelected,setGeoSelected]=useState(null);
  const geologyRef=useRef(null),regionRowsRef=useRef(1014);
  const [mapAction,setMapAction]=useState('route');
@@ -85,9 +115,16 @@ function App(){
  useEffect(()=>{if(riskRef.current){riskRef.current.setVisible(showRisk);riskRef.current.setOpacity(opacity/100)}},[showRisk,opacity,meta]);
  useEffect(()=>{if(geologyRef.current)geologyRef.current.setVisible(showGeology)},[showGeology,meta]);
  useEffect(()=>{if(!meta||!sourceRef.current)return;let s=sourceRef.current;s.clear();
+  if(activeRef){
+    const track=new Feature(new MultiLineString(activeRef.lines));
+    track.setStyle([new Style({stroke:new Stroke({color:'#312516',width:5}),zIndex:24}),
+      new Style({stroke:new Stroke({color:'#ffbf45',width:3}),zIndex:25})]);
+    s.addFeature(track);
+  }
   if(routes)Object.entries(routes).forEach(([name,v])=>{if(!visible[name])return;let f=new Feature(new LineString(v.path.map(p=>[p[1]+.5,meta.rows-p[0]-.5])));f.setStyle(new Style({stroke:new Stroke({color:COLORS[name],width:selected===name?4.5:2}),zIndex:selected===name?20:10}));s.addFeature(f)});
   points.forEach((p,i)=>{let f=new Feature(new Point(toMap(p,meta.rows)));f.setStyle(new Style({image:new CircleStyle({radius:7,fill:new Fill({color:i===0?'#f4f7fa':i===points.length-1?'#ffae52':'#5bdfd0'}),stroke:new Stroke({color:'#071521',width:2})}),text:undefined,zIndex:40}));s.addFeature(f)})
- },[meta,points,routes,selected,visible]);
+ },[meta,points,routes,selected,visible,activeRef]);
+ useEffect(()=>{if(routes||reference||!points.length)fitMap()},[routes,reference,meta]);
  const gearMass=gear.reduce((sum,k)=>sum+EQUIPMENT[k].mass,0);
  const vehicleSpec=VEHICLES[vehicle];
  const plan={points,vehicle,equipment_kg:gearMass,stop_minutes:clamp(duration,0,240),
@@ -130,6 +167,9 @@ function App(){
    }catch(e){if(id===job.current)setError(e.message)}
  }
  const curr=solvedKey===requestKey?routes?.[selected]:null;
+ const archived=reference?.plans?.[(penalizeAeb?'science_aeb/':'science/')+selected];
+ const comparison=curr&&archived&&vehicle==='science'&&JSON.stringify(archived.path)===JSON.stringify(curr.path)
+   ? {model:archived,baseline:reference.plans['v9/'+selected]} : null;
  const stats=curr?.stats, budget=curr?.resources, params=budget?.parameters;
  const travelMin=budget?.travel_min??0, scienceMin=budget?.science_min??0;
  const energyKwh=budget?.electric_kwh??0;
@@ -138,7 +178,7 @@ function App(){
  const angle=v=>v==null?'—':v.toFixed(2)+'°';
  const unitAtPoint=(p)=>{if(!meta||!geologyRef.current)return null;const matches=geologyRef.current.getSource().getFeaturesAtCoordinate(toMap(p,meta.rows));const f=matches?.[0];return f?{symbol:f.get('symbol')||f.get('unit')||null,name:f.get('name')||null}:null};
  const scientificStops=points.slice(1,-1).map((p,i)=>({number:i+1,cell:p,objective:stopsInfo[i+1]||'Observación geológica y registro panorámico',usgs_unit:unitAtPoint(p)}));
- const buildReport=()=>({project:'MARS NAV · experimental',mission_id:missionId,mission_objective:brief,created:new Date().toISOString(),source:'NASA MRO CTX/USGS Jezero regional DEM 20m, planning grid ~100m',status:'EXPERIMENTAL - no operational certification',profile:selected,points,scientific_stops:scientificStops,routing:curr,vehicle_concept:{id:vehicle,...vehicleSpec},assumptions:{battery_kwh:Math.max(0,Number(battery)),reserve_percent:clamp(reserve,0,95),science_stop_min:plan.stop_minutes,instrument_draw_kw:plan.instrument_kw,penalize_aeb:penalizeAeb,payload_capacity_kg:Math.max(0,Number(payload)),equipment_assumed_mass_kg:gearMass},equipment:gear.map(k=>({id:k,...EQUIPMENT[k]})),resources:{travel_min:+travelMin.toFixed(1),science_min:scienceMin,total_min:+(travelMin+scienceMin).toFixed(1),estimated_energy_kwh:+energyKwh.toFixed(3),usable_energy_kwh:+availableKwh.toFixed(3),margin_kwh:+netEnergy.toFixed(3),scope:budget.scope},limitations:['Pendientes regionales remuestreadas a ~100m desde CTX DEM de 20m','Sin obstáculos pequeños, arena, temperatura, comunicaciones, energía solar o certificación EVA','Modelos de vehículos y consumos son hipotéticos, no especificaciones NASA','Geología SIM3464 a escala 1:75000; producto regional no validado para obstáculos locales']});
+ const buildReport=()=>({project:'MARS NAV · experimental',mission_id:missionId,jpl_reference:reference?{sol:reference.sol,projected_m:reference.length_m,source:'NASA/JPL MMGIS sol 2072',comparison:'cell centers, no intermediate stops'}:null,mission_objective:brief,created:new Date().toISOString(),source:'NASA MRO CTX/USGS Jezero regional DEM 20m, planning grid ~100m',status:'EXPERIMENTAL - no operational certification',profile:selected,points,scientific_stops:scientificStops,routing:curr,vehicle_concept:{id:vehicle,...vehicleSpec},assumptions:{battery_kwh:Math.max(0,Number(battery)),reserve_percent:clamp(reserve,0,95),science_stop_min:plan.stop_minutes,instrument_draw_kw:plan.instrument_kw,penalize_aeb:penalizeAeb,payload_capacity_kg:Math.max(0,Number(payload)),equipment_assumed_mass_kg:gearMass},equipment:gear.map(k=>({id:k,...EQUIPMENT[k]})),resources:{travel_min:+travelMin.toFixed(1),science_min:scienceMin,total_min:+(travelMin+scienceMin).toFixed(1),estimated_energy_kwh:+energyKwh.toFixed(3),usable_energy_kwh:+availableKwh.toFixed(3),margin_kwh:+netEnergy.toFixed(3),scope:budget.scope},limitations:['Pendientes regionales remuestreadas a ~100m desde CTX DEM de 20m','Sin obstáculos pequeños, arena, temperatura, comunicaciones, energía solar o certificación EVA','Modelos de vehículos y consumos son hipotéticos, no especificaciones NASA','Geología SIM3464 a escala 1:75000; producto regional no validado para obstáculos locales']});
  const exportV8=()=>{if(!curr)return;download('MARS_NAV_research_mission.json',JSON.stringify(buildReport(),null,2))};
  const exportMarkdown=()=>{if(!curr)return;download('MARS_NAV_research_brief.md',`# MARS NAV · Experimental · ${missionId}\n\n**Objetivo:** ${brief}\n\n**Perfil:** ${NAMES[selected]} · **Distancia:** ${stats.distance_m.toFixed(1)} m · **Ascenso:** ${stats.ascent_m.toFixed(1)} m · **Descenso:** ${stats.descent_m.toFixed(1)} m\n\n**Paradas:** ${scientificStops.map(s=>s.objective).join('; ')||'Ninguna'}\n\n**Plataforma conceptual:** ${vehicleSpec.name} · ${params.mass_kg} kg · límite direccional ±${params.max_angle_deg}° · ${params.speed_m_min} m/min.
 
@@ -159,6 +199,22 @@ function App(){
   <button disabled={pointBusy||!meta} onClick={()=>setPoints([{row:371,col:563},{row:340,col:594}])}>Caso CTX de referencia</button>
   <button disabled={pointBusy||!meta} onClick={()=>{setSelected('conservadora');setPoints([{row:483,col:210},{row:483,col:220}])}}>Ejemplo Aeb</button>
  </div>}
+ {!points.length&&<div className="jpl-presets">
+   <b>Perseverance · NASA/JPL</b>
+   <button disabled={pointBusy||!meta} onClick={()=>loadJPL('mission')}>Misión · soles 13–2072</button>
+   <button disabled={pointBusy||!meta} onClick={()=>loadJPL('hawksbill')}>Hawksbill Gap · soles 537–542</button>
+ </div>}
+ {reference&&<div className="jpl-presets">
+   <label><input type="checkbox" checked={refVisible} onChange={e=>setRefVisible(e.target.checked)}/> Mostrar traza NASA/JPL</label>
+   <small>Soles {reference.sol.join('–')} · {reference.length_m.toFixed(2)} m proyectados. A* conecta centros de celda sin paradas intermedias. Traza simplificada en pantalla.</small>
+   {comparison&&<div className="jpl-contrast">
+     <b>{NAMES[selected]} · contraste geométrico</b>
+     <small>Porcentaje de la traza JPL a 100 m o menos de la ruta y separación media simétrica.</small>
+     <div>V9 · {comparison.baseline.pct100.toFixed(2)} % · {comparison.baseline.mean_m.toFixed(2)} m</div>
+     <div>Experimental · {comparison.model.pct100.toFixed(2)} % · {comparison.model.mean_m.toFixed(2)} m</div>
+     <small>Medidas sobre la traza original. La cercanía no mide seguridad.</small>
+   </div>}
+ </div>}
  <div className="stops">{points.length?points.map((p,i)=><div key={i}><span>{i===0?'INICIO':i===points.length-1?'DESTINO':'PARADA '+i}</span><strong>Fila {p.row} · Col {p.col}</strong>{geologyCount>0&&unitAtPoint(p)&&<small className="v9-stop-unit">USGS: {unitAtPoint(p).symbol} — {unitAtPoint(p).name||'sin nombre'}</small>}<button onClick={()=>{setPoints(old=>old.filter((_,n)=>n!==i));setStopsInfo(prev=>Object.fromEntries(Object.entries(prev).filter(([n])=>Number(n)!==i).map(([n,v])=>[Number(n)>i?Number(n)-1:Number(n),v])));setRoutes(null)}} title="Eliminar">×</button></div>):<p>Selecciona el inicio y destino en el mapa.</p>}</div>
  {points.length>2&&<div className="v8-stop-notes"><small>OBJETIVOS DE LAS PARADAS</small>{points.slice(1,-1).map((p,i)=><label key={i}>Parada {i+1}<input value={stopsInfo[i+1]||''} placeholder="Fotografía, espectrometría, muestras..." onChange={e=>setStopsInfo(o=>({...o,[i+1]:e.target.value}))}/></label>)}</div>}
  <label className="field">Explorador experimental<select value={vehicle} onChange={e=>setVehicle(e.target.value)}>{Object.entries(VEHICLES).map(([k,v])=><option value={k} key={k}>{v.name}</option>)}</select></label>
@@ -166,7 +222,7 @@ function App(){
  <p className="v8-small">Hipótesis para equilibrada y conservadora. Sin cartografía no se puede evaluar la presencia de Aeb.</p>
  {meta&&!meta.research_vehicles&&<p className="v7-error">El servidor conectado es V9. Inicia la API experimental de esta rama.</p>}
  <button className="primary" disabled={loading||pointBusy||points.length<2||!meta?.research_vehicles} onClick={calculate} aria-busy={loading}>{loading?'Procesando rutas…':'Calcular 3 alternativas'}</button>
- <div className="actions"><button disabled={loading||pointBusy} onClick={()=>{setPoints([]);pointsRef.current=[];setStopsInfo({});setSelected('equilibrada');setPenalizeAeb(false);setRoutes(null);setPointSuggestion(null);setError('')}}>Restablecer</button><button onClick={()=>{setPoints(p=>p.slice(0,-1));setStopsInfo(prev=>Object.fromEntries(Object.entries(prev).filter(([i])=>Number(i)<points.length-2)));setRoutes(null)}} disabled={loading||pointBusy||!points.length}>Deshacer punto</button></div>
+ <div className="actions"><button disabled={loading||pointBusy} onClick={()=>{setPoints([]);pointsRef.current=[];setStopsInfo({});setSelected('equilibrada');setVisible({corta:true,equilibrada:true,conservadora:true});setReference(null);setPenalizeAeb(false);setRoutes(null);setPointSuggestion(null);setError('')}}>Restablecer</button><button onClick={()=>{setPoints(p=>p.slice(0,-1));setStopsInfo(prev=>Object.fromEntries(Object.entries(prev).filter(([i])=>Number(i)<points.length-2)));setRoutes(null)}} disabled={loading||pointBusy||!points.length}>Deshacer punto</button></div>
  {pointBusy&&<p className="v9-point-check" role="status">Analizando la celda seleccionada…</p>}
  {pointSuggestion&&<div className="v9-point-proposal" role="status"><strong>Terreno restringido</strong><p>Tu selección: fila {pointSuggestion.original.row}, columna {pointSuggestion.original.col}. Motivo: {pointSuggestion.reason}.</p>{pointSuggestion.proposal?<><p>Alternativa: fila {pointSuggestion.proposal.row}, columna {pointSuggestion.proposal.col}, a {pointSuggestion.proposal.distance_m.toFixed(0)} m del punto solicitado. Pendiente: {pointSuggestion.proposal.risk_label}. <b>Ubicación aproximada, no navegación validada.</b></p><div className="v9-proposal-actions"><button type="button" className="primary" onClick={()=>addPoint(pointSuggestion.proposal)} disabled={points.length>=5}>Aceptar alternativa</button><button type="button" onClick={()=>setPointSuggestion(null)}>Cancelar</button></div></>:<p>No se encontró una alternativa válida a menos de 800 m. Elige otra zona.</p>}</div>}
  {error&&<p className="v7-error" role="alert">{error}</p>}
@@ -176,7 +232,7 @@ function App(){
  <label className="toggle v8-geo"><input type="checkbox" checked={showGeology} disabled={!geologyCount} onChange={e=>setShowGeology(e.target.checked)}/> Geología USGS regional · {geologyCount?geologyCount+' polígonos':'pendiente de exportar'}</label>
  <p className="v9-geo-help">Para consultar un polígono, pulsa «Consultar geología USGS» arriba y haz clic dentro de un contorno punteado ámbar. No son botones: cada polígono es una superficie cartografiada. Desactiva las pendientes para verlos mejor.</p>
  {geoSelected&&showGeology&&<div className="v8-geonote"><strong>Unidad {geoSelected.symbol||'—'}</strong><div>{geoSelected.name||'sin nombre'}</div><small>Localización consultada: fila {geoPosition?.[0]??'—'}, columna {geoPosition?.[1]??'—'} · escala USGS 1:75.000. La unidad no indica transitabilidad.</small><button type="button" className="v9-go-route" onClick={()=>changeMapAction('route')}>Volver a planificar la ruta</button></div>}
- <h3>Comparación</h3>{routes?Object.entries(routes).map(([name,r])=><div key={name} className={'route-card '+(name===selected?'active':'')} onClick={()=>setSelected(name)}><div><b style={{color:COLORS[name]}}>{NAMES[name]}</b><strong>{(r.stats.distance_m/1000).toFixed(2)} km</strong></div><small>Ascenso {r.stats.ascent_m.toFixed(1)} m · Moderada {r.stats.risk_percent['2']}%</small><label onClick={e=>e.stopPropagation()}><input type="checkbox" checked={visible[name]} onChange={e=>setVisible(o=>({...o,[name]:e.target.checked}))}/> Mostrar ruta</label></div>):<p className="dim">Calcula una misión para comparar perfiles.</p>}
+ <h3>Comparación</h3>{routes?Object.entries(routes).map(([name,r])=><div key={name} className={'route-card '+(name===selected?'active':'')} onClick={()=>{setSelected(name);setVisible(v=>({...v,[name]:true}))}}><div><b style={{color:COLORS[name]}}>{NAMES[name]}</b><strong>{(r.stats.distance_m/1000).toFixed(2)} km</strong></div><small>Ascenso {r.stats.ascent_m.toFixed(1)} m · Moderada {r.stats.risk_percent['2']}%</small><label onClick={e=>e.stopPropagation()}><input type="checkbox" checked={visible[name]} onChange={e=>setVisible(o=>({...o,[name]:e.target.checked}))}/> Mostrar ruta</label></div>):<p className="dim">Calcula una misión para comparar perfiles.</p>}
  <h3>Plataforma y recursos</h3>
  <p className="v8-small">{vehicleSpec.desc}</p>
  {params&&<p>Supuestos de la API · {params.mass_kg} kg + {gearMass.toFixed(1)} kg de equipo · {params.speed_m_min} m/min · límite ±{params.max_angle_deg}° · auxiliares {params.aux_kw} kW{params.crr!=null&&` · Crr ${params.crr} · eficiencia ${params.efficiency}`}</p>}
@@ -197,7 +253,7 @@ function App(){
  <div className="v8-inputgrid"><button disabled={!curr} onClick={exportV8} className="primary">Informe JSON</button><button disabled={!curr} onClick={exportMarkdown} className="primary">Informe Markdown</button></div><button disabled={!curr} onClick={exportMission} className="secondary-export">Exportar JSON regional</button>
  <h3>Fuentes para investigación</h3><div className="v8-source-links"><a href="https://trek.nasa.gov/mars/" target="_blank" rel="noreferrer">NASA Mars Trek</a><a href="https://www.usgs.gov/maps/geologic-map-jezero-crater-and-nili-planum-region-mars" target="_blank" rel="noreferrer">Mapa geológico USGS SIM3464</a><a href="https://mars.nasa.gov/mars2020/multimedia/raw-images/" target="_blank" rel="noreferrer">Imágenes NASA Perseverance</a></div>
  <p className="disclaimer">Modelo experimental. El terreno se deriva del DEM NASA/MRO CTX; las rutas utilizan una rejilla regional de ~100 m. Recursos y límites: supuestos exploratorios, NO capacidades NASA certificadas ni seguridad EVA. Sin obstáculos pequeños, clima, comunicaciones ni validación de ortoimagen.</p></aside>
- <section><div className="map-stage"><div className="v8-viewbar"><button className={!mode3d?'on':''} onClick={()=>setMode3d(false)}>MAPA 2D</button><button className={mode3d?'on':''} onClick={()=>setMode3d(true)}>TERRENO 3D</button><span>NASA MRO CTX · JEZERO REGIONAL</span></div><div ref={mapEl} className="v7-map" style={{visibility:mode3d?'hidden':'visible'}}/>{mode3d&&<TerrainCTXV9 routes={routes} selected={selected} visible={visible} points={points}/>}{loading&&<div className="v9-route-loading" role="status" aria-live="polite" aria-label="Calculando rutas regionales">
+ <section><div className="map-stage"><div className="v8-viewbar"><button className={!mode3d?'on':''} onClick={()=>setMode3d(false)}>MAPA 2D</button><button className={mode3d?'on':''} onClick={()=>{setMapNotice('');setMode3d(true)}}>TERRENO 3D</button>{!mode3d&&<><button onClick={()=>fitMap(true)}>Región</button><button disabled={!points.length} onClick={()=>fitMap()}>Ruta</button></>}</div><div ref={mapEl} className="v7-map" style={{visibility:mode3d?'hidden':'visible'}}/>{mode3d&&<TerrainCTXV9 reference={activeRef} onFallback={msg=>{setMode3d(false);setMapNotice(msg)}} routes={routes} selected={selected} visible={visible} points={points}/>}{loading&&<div className="v9-route-loading" role="status" aria-live="polite" aria-label="Calculando rutas regionales">
    <div className="v9-route-loading-panel">
     <div className="v9-route-spinner" aria-hidden="true"/>
     <span className="v9-loading-kicker">MARS NAV · MISSION COMPUTATION</span>
@@ -207,7 +263,13 @@ function App(){
     <small>Procesamiento del servidor · Mapa CTX de ~100 m/celda. Este indicador no representa un porcentaje de avance.</small>
    </div>
   </div>}
-  <div className="map-note">NASA MRO CTX · ORTOMOSAICO 5 M · RUTAS ~100 M/CELDA</div><div className="map-cursor">{cursor?`FILA ${cursor.row} · COL ${cursor.col}`:'MUEVE EL CURSOR SOBRE EL MAPA'}</div></div>
+  {mapNotice&&<div className="webgl-notice" role="alert">{mapNotice}</div>}
+  <div className="map-legend">
+    {activeRef&&<span><i style={{background:'#ffbf45'}}/>JPL · {reference.sol.join('–')}</span>}
+    {routes&&Object.keys(routes).filter(k=>visible[k]).map(k=><span key={k}><i style={{background:COLORS[k]}}/>{NAMES[k]}</span>)}
+    {!routes&&!activeRef&&<span>CTX · rejilla de rutas ≈100 m</span>}
+  </div>
+  {!mode3d&&<div className="map-cursor">{cursor?`FILA ${cursor.row} · COL ${cursor.col}`:'MUEVE EL CURSOR SOBRE EL MAPA'}</div>}</div>
  <div className="v7-analysis"><h3>Resumen de la misión {stats&&<span>{NAMES[selected]} · {(stats.distance_m/1000).toFixed(2)} km</span>}</h3>
  {stats?<><div className="v7-metrics"><div>Distancia <strong>{stats.distance_m.toFixed(1)} m</strong></div><div>Ascenso <strong>{stats.ascent_m.toFixed(1)} m</strong></div><div>Descenso <strong>{stats.descent_m.toFixed(1)} m</strong></div><div>Baja pendiente <strong>{stats.risk_percent['1']}%</strong></div></div>
  <ResearchProfile samples={curr.samples}/>

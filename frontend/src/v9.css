@@ -43,3 +43,17 @@
 .v8-geonote strong{color:#ffe1a4;font-size:13px}.v8-geonote small{display:block;color:#d5b88d;margin-top:7px;line-height:1.5}
 
 .v9-stop-unit{display:block;color:#f3c879;font-size:10px;line-height:1.5;margin-top:4px}
+
+/* Experimental reference overlay. Keep OpenLayers controls clear of the view selector. */
+.v7-map .ol-zoom{left:auto;right:14px;top:14px}
+.map-legend,.webgl-notice{position:absolute;z-index:6;left:16px;background:#081b2bee;border:1px solid #365774;border-radius:8px;pointer-events:none}
+.map-legend{bottom:14px;display:flex;flex-wrap:wrap;gap:12px;padding:10px 12px;font-size:12px}
+.map-legend span{display:flex;align-items:center;gap:6px}
+.map-legend i{height:4px;width:21px;border-radius:2px}
+.webgl-notice{top:72px;padding:12px;color:#ffdcaa;max-width:70%}
+.jpl-presets{display:grid;gap:7px;margin:12px 0;padding:11px;border:1px solid #866339;border-radius:8px;background:#182732;color:#ffd58a;font-size:13px}
+.jpl-presets small{color:#c2dce6;line-height:1.55}
+.jpl-presets button,.v8-3d-controls button{background:#213e52;color:#edfaff;border:1px solid #496e85;border-radius:6px;padding:8px;cursor:pointer}
+.v8-3d-controls button{margin-top:9px}
+@media(max-width:800px){.map-cursor{display:none}.map-legend{max-width:90%;font-size:10px;gap:6px;bottom:5px}.v8-viewbar{left:6px;top:5px}.v8-viewbar button{padding:6px}.v8-3d-controls{top:54px;right:6px;max-height:62%;overflow:auto}}
+.jpl-contrast{display:grid;gap:5px;border-top:1px solid #756045;padding-top:8px;color:#e4eff8;font-size:13px;font-variant-numeric:tabular-nums;}
