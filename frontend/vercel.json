@@ -1,3 +1,4 @@
 {
+  "git": {"deploymentEnabled": {"experimental/espace-2027": false}},
   "rewrites": [{"source": "/", "destination": "/v9.html"}]
 }

@@ -22,7 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from heapq import heappop, heappush
 from math import hypot, isfinite
-from typing import Mapping
+from typing import Literal, Mapping
 
 import numpy as np
 
@@ -32,6 +32,16 @@ import numpy as np
 # ==========================================
 
 Cell = tuple[int, int]
+CostModel = Literal["v9", "grade_matched", "grade_guide"]
+
+# C1 only. Keep destination weights and leave descent unpenalized.
+# Matched control: 100 m / 5 m reproduces V9 at exactly 100 m.
+# Guide hypotheses (pp. 4–5), not measured vehicle parameters.
+# Each pair is (dimensionless ascent coefficient, exponent).
+ASCENT_PARAMS = {
+    "grade_matched": {"equilibrada": (20.0, 1.0), "conservadora": (20.0, 1.0)},
+    "grade_guide": {"equilibrada": (6.0, 1.0), "conservadora": (10.0, 1.2)},
+}
 
 NEIGHBORS: tuple[Cell, ...] = (
     (-1, 0),
@@ -123,6 +133,8 @@ def calculate_route(
     xres_m: float,
     yres_m: float,
     profile: str = "equilibrada",
+    *,
+    cost_model: CostModel = "v9",
 ) -> RouteResult:
 
     """
@@ -136,6 +148,9 @@ def calculate_route(
         xres_m: Resolucion horizontal en metros.
         yres_m: Resolucion vertical en metros.
         profile: Perfil de optimizacion.
+        cost_model: v9 por defecto. Los modelos grade_* aplican
+            1 + k * max(0, dz / distancia_horizontal)**p al ascenso.
+            El coste queda en metros ponderados. Corta siempre usa distancia.
 
     Retorna:
         RouteResult
@@ -162,6 +177,13 @@ def calculate_route(
         raise ValueError(
             f"Perfil desconocido: {profile}"
         )
+
+    if cost_model != "v9" and cost_model not in ASCENT_PARAMS:
+        raise ValueError(f"Modelo de coste desconocido: {cost_model}")
+
+    ascent_params = None
+    if cost_model != "v9" and profile != "corta":
+        ascent_params = ASCENT_PARAMS[cost_model][profile]
 
     if not all(
         isfinite(value) and value > 0
@@ -351,10 +373,12 @@ def calculate_route(
                     int(risk[nr, nc])
                 ]
 
-                ascent_factor = (
-                    1.0
-                    + max(0.0, dz) / 5.0
-                )
+                if ascent_params is None:
+                    ascent_factor = 1.0 + max(0.0, dz) / 5.0
+                else:
+                    k_up, power = ascent_params
+                    grade = dz / distance
+                    ascent_factor = 1.0 + k_up * max(0.0, grade) ** power
 
                 step_cost = (
                     distance
@@ -497,6 +521,8 @@ def compare_profiles(
     pixel_size: float | None = None,
     xres_m: float | None = None,
     yres_m: float | None = None,
+    *,
+    cost_model: CostModel = "v9",
 ) -> dict:
 
     """
@@ -508,6 +534,7 @@ def compare_profiles(
     pixel_size permite usar una resolucion
     cuadrada. Para pixeles rectangulares,
     proporcionar xres_m e yres_m.
+    cost_model selecciona el mismo experimento para los tres perfiles.
     """
 
     if pixel_size is not None:
@@ -534,6 +561,7 @@ def compare_profiles(
             xres_m=xres_m,
             yres_m=yres_m,
             profile=profile_name,
+            cost_model=cost_model,
         )
 
         stats = {
