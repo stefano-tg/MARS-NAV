@@ -22,6 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from heapq import heappop, heappush
 from math import hypot, isfinite
+from time import perf_counter
 from typing import Literal, Mapping
 
 import numpy as np
@@ -32,7 +33,7 @@ import numpy as np
 # ==========================================
 
 Cell = tuple[int, int]
-CostModel = Literal["v9", "grade_matched", "grade_guide"]
+CostModel = Literal["v9", "grade_matched", "grade_guide", "grade_down", "scientific"]
 
 # C1 only. Keep destination weights and leave descent unpenalized.
 # Matched control: 100 m / 5 m reproduces V9 at exactly 100 m.
@@ -42,6 +43,10 @@ ASCENT_PARAMS = {
     "grade_matched": {"equilibrada": (20.0, 1.0), "conservadora": (20.0, 1.0)},
     "grade_guide": {"equilibrada": (6.0, 1.0), "conservadora": (10.0, 1.2)},
 }
+
+# k_down and k_Aeb are sensitivity assumptions, not measured traction.
+DESCENT_K = {"corta": 0.0, "equilibrada": 2.5, "conservadora": 4.0}
+AEB_K = {"corta": 0.0, "equilibrada": 0.8, "conservadora": 1.8}
 
 NEIGHBORS: tuple[Cell, ...] = (
     (-1, 0),
@@ -99,6 +104,8 @@ class RouteResult:
     total_cost: float
 
     distance_by_risk_m: dict[int, float]
+    expanded_nodes: int = 0
+    runtime_ms: float = 0.0
 
     @property
     def risk_percent(self) -> dict[int, float]:
@@ -135,6 +142,8 @@ def calculate_route(
     profile: str = "equilibrada",
     *,
     cost_model: CostModel = "v9",
+    max_abs_grade: float | None = None,
+    aeb_mask: np.ndarray | None = None,
 ) -> RouteResult:
 
     """
@@ -150,7 +159,10 @@ def calculate_route(
         profile: Perfil de optimizacion.
         cost_model: v9 por defecto. Los modelos grade_* aplican
             1 + k * max(0, dz / distancia_horizontal)**p al ascenso.
-            El coste queda en metros ponderados. Corta siempre usa distancia.
+            grade_down añade descenso y scientific simetriza pesos y
+            exposiciones. Corta siempre minimiza distancia horizontal.
+        max_abs_grade: límite opcional de |dz/d|, razón en m/m.
+        aeb_mask: máscara booleana opcional, solo para scientific.
 
     Retorna:
         RouteResult
@@ -163,6 +175,7 @@ def calculate_route(
     # VALIDACIONES
     # --------------------------------------
 
+    started = perf_counter()
     if (
         risk.ndim != 2
         or dem.ndim != 2
@@ -178,12 +191,24 @@ def calculate_route(
             f"Perfil desconocido: {profile}"
         )
 
-    if cost_model != "v9" and cost_model not in ASCENT_PARAMS:
+    symmetric = cost_model == "scientific"
+    with_descent = cost_model in ("grade_down", "scientific")
+    if max_abs_grade is not None and (
+        not isfinite(max_abs_grade) or max_abs_grade < 0
+    ):
+        raise ValueError("Expected a non-negative, finite grade limit")
+    if aeb_mask is not None and (
+        not symmetric or aeb_mask.shape != risk.shape or aeb_mask.dtype != np.bool_
+    ):
+        raise ValueError("Aeb requires scientific and a matching boolean grid")
+    if not with_descent and cost_model != "v9" and cost_model not in ASCENT_PARAMS:
         raise ValueError(f"Modelo de coste desconocido: {cost_model}")
 
     ascent_params = None
     if cost_model != "v9" and profile != "corta":
-        ascent_params = ASCENT_PARAMS[cost_model][profile]
+        ascent_params = ASCENT_PARAMS["grade_guide" if with_descent else cost_model][profile]
+    k_down = DESCENT_K[profile] if with_descent else 0.0
+    expanded = 0
 
     if not all(
         isfinite(value) and value > 0
@@ -235,6 +260,7 @@ def calculate_route(
             start=start,
             goal=goal,
             path=[start],
+            runtime_ms=(perf_counter() - started) * 1000,
             distance_m=0.0,
             ascent_m=0.0,
             descent_m=0.0,
@@ -310,6 +336,7 @@ def calculate_route(
             break
 
         closed[r, c] = True
+        expanded += 1
 
         # ----------------------------------
         # EXPLORAR VECINOS
@@ -360,6 +387,9 @@ def calculate_route(
             # COSTO SEGUN PERFIL
             # ----------------------------------
 
+            if max_abs_grade is not None and abs(dz) > max_abs_grade * distance:
+                continue
+
             if profile == "corta":
 
                 # Minimiza distancia horizontal
@@ -373,12 +403,17 @@ def calculate_route(
                     int(risk[nr, nc])
                 ]
 
+                if symmetric:
+                    risk_weight = (weights[int(risk[r, c])] + risk_weight) / 2
                 if ascent_params is None:
                     ascent_factor = 1.0 + max(0.0, dz) / 5.0
                 else:
                     k_up, power = ascent_params
                     grade = dz / distance
-                    ascent_factor = 1.0 + k_up * max(0.0, grade) ** power
+                    ascent_factor = (1.0 + k_up * max(0.0, grade) ** power
+                                     + k_down * max(0.0, -grade) ** power)
+                if aeb_mask is not None and (aeb_mask[r, c] or aeb_mask[nr, nc]):
+                    risk_weight *= 1 + AEB_K[profile]
 
                 step_cost = (
                     distance
@@ -488,9 +523,11 @@ def calculate_route(
 
         category = int(risk[r1, c1])
 
-        distance_by_risk[category] += (
-            segment_distance
-        )
+        if symmetric:
+            distance_by_risk[int(risk[r0, c0])] += segment_distance / 2
+            distance_by_risk[category] += segment_distance / 2
+        else:
+            distance_by_risk[category] += segment_distance
 
     # ======================================
     # DEVOLVER RESULTADO
@@ -506,6 +543,8 @@ def calculate_route(
         descent_m=descent_m,
         total_cost=float(costs[gr, gc]),
         distance_by_risk_m=distance_by_risk,
+        expanded_nodes=expanded,
+        runtime_ms=(perf_counter() - started) * 1000,
     )
 
 
@@ -523,6 +562,8 @@ def compare_profiles(
     yres_m: float | None = None,
     *,
     cost_model: CostModel = "v9",
+    max_abs_grade: float | None = None,
+    aeb_mask: np.ndarray | None = None,
 ) -> dict:
 
     """
@@ -562,6 +603,8 @@ def compare_profiles(
             yres_m=yres_m,
             profile=profile_name,
             cost_model=cost_model,
+            max_abs_grade=max_abs_grade,
+            aeb_mask=aeb_mask,
         )
 
         stats = {

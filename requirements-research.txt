@@ -1,0 +1,4 @@
+-r requirements-deploy.txt
+rasterio>=1.4,<2
+httpx>=0.27,<1
+scipy>=1.11,<2
