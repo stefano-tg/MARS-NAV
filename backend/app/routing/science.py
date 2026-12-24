@@ -1,9 +1,10 @@
 """Experimental, non-operational models. All lengths are horizontal unless noted."""
 
+import itertools
+import json
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 from hashlib import sha256
-import json
 from math import atan, degrees, hypot, radians, tan
 from pathlib import Path
 
@@ -51,24 +52,26 @@ def resources(vehicle, distance, ascent, equipment_kg, stop_min, instrument_kw):
     travel = distance / v.speed_m_min
     aux = v.aux_kw * (travel + stop_min) / 60
     science = instrument_kw * stop_min / 60
-    return dict(
-        vehicle=vehicle,
-        parameters=asdict(v),
-        total_mass_kg=mass,
-        g_m_s2=G_MARS,
-        max_abs_grade=v.grade_limit,
-        instrument_kw=instrument_kw,
-        equipment_kg=equipment_kg,
-        travel_min=travel,
-        science_min=stop_min,
-        potential_j=potential_j,
-        rolling_j=rolling_j,
-        drive_kwh=drive,
-        aux_kwh=aux,
-        instrument_kwh=science,
-        electric_kwh=(drive or 0.0) + aux + science,
-        scope="auxiliary_and_instruments_only" if drive is None else "conceptual_rover",
-    )
+    return {
+        "vehicle": vehicle,
+        "parameters": asdict(v),
+        "total_mass_kg": mass,
+        "g_m_s2": G_MARS,
+        "max_abs_grade": v.grade_limit,
+        "instrument_kw": instrument_kw,
+        "equipment_kg": equipment_kg,
+        "travel_min": travel,
+        "science_min": stop_min,
+        "potential_j": potential_j,
+        "rolling_j": rolling_j,
+        "drive_kwh": drive,
+        "aux_kwh": aux,
+        "instrument_kwh": science,
+        "electric_kwh": (drive or 0.0) + aux + science,
+        "scope": "auxiliary_and_instruments_only"
+        if drive is None
+        else "conceptual_rover",
+    }
 
 
 @dataclass(frozen=True)
@@ -96,13 +99,13 @@ def geology():
         raise ValueError("Expected V9 pixel coordinates")
     features = [(f["geometry"], f["properties"]["symbol"]) for f in doc["features"]]
     labels = ("", *sorted({code for _, code in features}))
-    opts = dict(
-        out_shape=(1014, 892),
-        transform=from_origin(0, 1014, 1, 1),
-        fill=0,
-        dtype="uint8",
-        skip_invalid=False,
-    )
+    opts = {
+        "out_shape": (1014, 892),
+        "transform": from_origin(0, 1014, 1, 1),
+        "fill": 0,
+        "dtype": "uint8",
+        "skip_invalid": False,
+    }
     ids = rasterize([(g, labels.index(code)) for g, code in features], **opts)
     aeb = rasterize(
         [(g, 1) for g, code in features if code == "Aeb"], all_touched=True, **opts
@@ -116,7 +119,7 @@ def diagnostics(path, grid, geo=None):
     angles, lengths = [], []
     mapped = touched = 0.0
     units = set()
-    for a, b in zip(path, path[1:]):
+    for a, b in itertools.pairwise(path):
         length = hypot((a[0] - b[0]) * grid["yres"], (a[1] - b[1]) * grid["xres"])
         lengths.append(length)
         angles.append(degrees(atan(abs(float(z[b]) - float(z[a])) / length)))
@@ -135,25 +138,29 @@ def diagnostics(path, grid, geo=None):
         order = np.argsort(angles)
         cumulative = np.cumsum(np.asarray(lengths)[order])
         p95 = angles[order[np.searchsorted(cumulative, distance * 0.95)]]
-    result = dict(max_abs_angle_deg=peak, p95_abs_angle_deg=p95, geology=None)
+    result = {"max_abs_angle_deg": peak, "p95_abs_angle_deg": p95, "geology": None}
     if geo is not None:
-        result["geology"] = dict(
-            units=sorted(units),
-            unique_geologic_units=len(units),
-            center_mapped_pct=min(100.0, 100 * mapped / distance) if distance else None,
-            aeb_touched_pct=min(100.0, 100 * touched / distance) if distance else None,
-        )
+        result["geology"] = {
+            "units": sorted(units),
+            "unique_geologic_units": len(units),
+            "center_mapped_pct": min(100.0, 100 * mapped / distance)
+            if distance
+            else None,
+            "aeb_touched_pct": min(100.0, 100 * touched / distance)
+            if distance
+            else None,
+        }
     return result
 
 
 def cost_parameters(profile, penalize_aeb):
     k, power = ASCENT_PARAMS["grade_guide"].get(profile, (0.0, 1.0))
-    return dict(
-        model="scientific",
-        k_up=k,
-        k_down=DESCENT_K[profile],
-        power=power,
-        k_aeb=AEB_K[profile] if penalize_aeb else 0.0,
-        class_weights=PROFILES[profile],
-        exposure="half_each_endpoint",
-    )
+    return {
+        "model": "scientific",
+        "k_up": k,
+        "k_down": DESCENT_K[profile],
+        "power": power,
+        "k_aeb": AEB_K[profile] if penalize_aeb else 0.0,
+        "class_weights": PROFILES[profile],
+        "exposure": "half_each_endpoint",
+    }

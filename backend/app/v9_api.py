@@ -1,21 +1,24 @@
 """Independent route-planning V9 endpoints; leaves existing 2-km API untouched."""
 
+import itertools
 from functools import lru_cache
-from pathlib import Path
 from math import hypot
+from pathlib import Path
+from typing import Literal
+
 import numpy as np
 import rasterio
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
+from backend.app.routing.engine import calculate_route
 from backend.app.routing.science import (
     VEHICLES,
-    geology,
-    diagnostics,
-    resources,
     cost_parameters,
+    diagnostics,
+    geology,
+    resources,
 )
-from pydantic import BaseModel, Field
-from typing import Literal
-from backend.app.routing.engine import calculate_route
 
 router = APIRouter(prefix="/v9", tags=["V9 CTX regional planning"])
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,17 +58,17 @@ def data():
             raise ValueError("DEM y riesgo V9 no coinciden")
         dem = d.read(1, masked=True).filled(np.nan).astype("float32")
         risk = r.read(1)
-        return dict(
-            dem=dem,
-            risk=risk,
-            rows=d.height,
-            cols=d.width,
-            xres=abs(d.res[0]),
-            yres=abs(d.res[1]),
-            bounds=list(d.bounds),
-            transform=d.transform,
-            crs=d.crs,
-        )
+        return {
+            "dem": dem,
+            "risk": risk,
+            "rows": d.height,
+            "cols": d.width,
+            "xres": abs(d.res[0]),
+            "yres": abs(d.res[1]),
+            "bounds": list(d.bounds),
+            "transform": d.transform,
+            "crs": d.crs,
+        }
 
 
 @router.get("/map/meta")
@@ -158,11 +161,11 @@ def options(req, d):
         geo = None
     if geo is None and req.penalize_aeb:
         raise HTTPException(503, "No hay una máscara Aeb verificada para esta rejilla.")
-    return dict(
-        cost_model="scientific",
-        max_abs_grade=VEHICLES[req.vehicle].grade_limit,
-        aeb_mask=geo.aeb if req.penalize_aeb else None,
-    ), geo
+    return {
+        "cost_model": "scientific",
+        "max_abs_grade": VEHICLES[req.vehicle].grade_limit,
+        "aeb_mask": geo.aeb if req.penalize_aeb else None,
+    }, geo
 
 
 def solve(points, profile, d, req=None):
@@ -173,7 +176,7 @@ def solve(points, profile, d, req=None):
     whole = []
     total = ascent = descent = 0.0
     risk_dist = {1: 0.0, 2: 0.0, 3: 0.0}
-    for idx, (a, b) in enumerate(zip(points, points[1:])):
+    for idx, (a, b) in enumerate(itertools.pairwise(points)):
         try:
             result = calculate_route(
                 d["risk"], d["dem"], a, b, d["xres"], d["yres"], profile, **opts

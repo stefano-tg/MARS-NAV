@@ -9,8 +9,8 @@ from fastapi.testclient import TestClient
 
 from backend.app.deploy_v9 import app
 from backend.app.routing.engine import calculate_route
-from backend.app.routing.science import diagnostics, resources, geology
-from backend.app.v9_api import DEM, RISK, MAPS
+from backend.app.routing.science import diagnostics, geology, resources
+from backend.app.v9_api import DEM, MAPS, RISK
 
 
 class ModelTests(unittest.TestCase):
@@ -88,7 +88,7 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(run(mask, "corta").distance_m, 600)
 
     def test_weighted_p95(self):
-        grid = dict(dem=np.array([[0.0, 1.0], [0.0, 1.0]]), xres=1.0, yres=99.0)
+        grid = {"dem": np.array([[0.0, 1.0], [0.0, 1.0]]), "xres": 1.0, "yres": 99.0}
         d = diagnostics([(0, 0), (0, 1), (1, 1)], grid)
         self.assertEqual(d["max_abs_angle_deg"], 45.0)
         self.assertEqual(d["p95_abs_angle_deg"], 0.0)
@@ -114,7 +114,7 @@ class APITests(unittest.TestCase):
     def post(self, points, mode="compare", **opts):
         return self.client.post(
             "/v9/routes/" + mode,
-            json=dict(points=[dict(row=i, col=j) for i, j in points], **opts),
+            json=dict(points=[{"row": i, "col": j} for i, j in points], **opts),
         )
 
     @patch("backend.app.v9_api.geology", return_value=None)
@@ -123,7 +123,14 @@ class APITests(unittest.TestCase):
         risk = np.ones((3, 3))
         z = np.zeros_like(risk)
         z[1, 1] = 16  # 16% is about 9.09 degrees, between 8 and 12.
-        data.return_value = dict(rows=3, cols=3, risk=risk, dem=z, xres=100, yres=100)
+        data.return_value = {
+            "rows": 3,
+            "cols": 3,
+            "risk": risk,
+            "dem": z,
+            "xres": 100,
+            "yres": 100,
+        }
         pts = [(1, 0), (1, 2)]
         for v, length in [("science", 200), ("cargo", 282.84)]:
             r = self.post(pts, vehicle=v).json()["profiles"]["corta"]

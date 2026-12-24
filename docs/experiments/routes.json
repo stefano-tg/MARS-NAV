@@ -1,0 +1,608 @@
+{
+  "source_sha256": {
+    "dem": "2bd74335c3ef552d57da317e9a7ae86ba1636485fea4649ea187dbaaaddccad0",
+    "risk": "66f919fcb084063b2496f205065c17a37763da63b99b16b1020b8ba63d5a3568"
+  },
+  "reference_cells": [
+    [
+      371,
+      563
+    ],
+    [
+      340,
+      594
+    ]
+  ],
+  "no_vehicle_limit": [
+    {
+      "model": "v9",
+      "profile": "corta",
+      "distance_m": 4380.799,
+      "ascent_m": 7.491,
+      "descent_m": 197.842,
+      "max_abs_angle_deg": 8.563,
+      "p95_abs_angle_deg": 8.0108,
+      "expanded_nodes": 31
+    },
+    {
+      "model": "v9",
+      "profile": "equilibrada",
+      "distance_m": 4732.009,
+      "ascent_m": 18.339,
+      "descent_m": 208.689,
+      "max_abs_angle_deg": 9.9467,
+      "p95_abs_angle_deg": 9.2218,
+      "expanded_nodes": 1544
+    },
+    {
+      "model": "v9",
+      "profile": "conservadora",
+      "distance_m": 4907.614,
+      "ascent_m": 19.938,
+      "descent_m": 210.289,
+      "max_abs_angle_deg": 13.6721,
+      "p95_abs_angle_deg": 8.8841,
+      "expanded_nodes": 2591
+    },
+    {
+      "model": "grade_matched",
+      "profile": "corta",
+      "distance_m": 4380.799,
+      "ascent_m": 7.491,
+      "descent_m": 197.842,
+      "max_abs_angle_deg": 8.563,
+      "p95_abs_angle_deg": 8.0108,
+      "expanded_nodes": 31
+    },
+    {
+      "model": "grade_matched",
+      "profile": "equilibrada",
+      "distance_m": 4732.009,
+      "ascent_m": 18.339,
+      "descent_m": 208.689,
+      "max_abs_angle_deg": 9.9467,
+      "p95_abs_angle_deg": 9.2218,
+      "expanded_nodes": 1577
+    },
+    {
+      "model": "grade_matched",
+      "profile": "conservadora",
+      "distance_m": 4966.15,
+      "ascent_m": 46.387,
+      "descent_m": 236.738,
+      "max_abs_angle_deg": 11.148,
+      "p95_abs_angle_deg": 9.3689,
+      "expanded_nodes": 2493
+    },
+    {
+      "model": "grade_guide",
+      "profile": "corta",
+      "distance_m": 4380.799,
+      "ascent_m": 7.491,
+      "descent_m": 197.842,
+      "max_abs_angle_deg": 8.563,
+      "p95_abs_angle_deg": 8.0108,
+      "expanded_nodes": 31
+    },
+    {
+      "model": "grade_guide",
+      "profile": "equilibrada",
+      "distance_m": 4732.009,
+      "ascent_m": 38.184,
+      "descent_m": 228.535,
+      "max_abs_angle_deg": 13.6721,
+      "p95_abs_angle_deg": 10.0332,
+      "expanded_nodes": 1409
+    },
+    {
+      "model": "grade_guide",
+      "profile": "conservadora",
+      "distance_m": 4907.614,
+      "ascent_m": 37.362,
+      "descent_m": 227.712,
+      "max_abs_angle_deg": 13.6721,
+      "p95_abs_angle_deg": 8.8841,
+      "expanded_nodes": 2272
+    },
+    {
+      "model": "grade_down",
+      "profile": "corta",
+      "distance_m": 4380.799,
+      "ascent_m": 7.491,
+      "descent_m": 197.842,
+      "max_abs_angle_deg": 8.563,
+      "p95_abs_angle_deg": 8.0108,
+      "expanded_nodes": 31
+    },
+    {
+      "model": "grade_down",
+      "profile": "equilibrada",
+      "distance_m": 4849.079,
+      "ascent_m": 37.362,
+      "descent_m": 227.712,
+      "max_abs_angle_deg": 13.6721,
+      "p95_abs_angle_deg": 8.8841,
+      "expanded_nodes": 1813
+    },
+    {
+      "model": "grade_down",
+      "profile": "conservadora",
+      "distance_m": 4907.614,
+      "ascent_m": 37.362,
+      "descent_m": 227.712,
+      "max_abs_angle_deg": 13.6721,
+      "p95_abs_angle_deg": 8.8841,
+      "expanded_nodes": 2959
+    },
+    {
+      "model": "scientific",
+      "profile": "corta",
+      "distance_m": 4380.799,
+      "ascent_m": 7.491,
+      "descent_m": 197.842,
+      "max_abs_angle_deg": 8.563,
+      "p95_abs_angle_deg": 8.0108,
+      "expanded_nodes": 31
+    },
+    {
+      "model": "scientific",
+      "profile": "equilibrada",
+      "distance_m": 4790.544,
+      "ascent_m": 37.362,
+      "descent_m": 227.712,
+      "max_abs_angle_deg": 13.6721,
+      "p95_abs_angle_deg": 8.8841,
+      "expanded_nodes": 1849
+    },
+    {
+      "model": "scientific",
+      "profile": "conservadora",
+      "distance_m": 4907.614,
+      "ascent_m": 37.362,
+      "descent_m": 227.712,
+      "max_abs_angle_deg": 13.6721,
+      "p95_abs_angle_deg": 8.8841,
+      "expanded_nodes": 3101
+    }
+  ],
+  "constrained": [
+    {
+      "case": "reference",
+      "points": [
+        [
+          371,
+          563
+        ],
+        [
+          340,
+          594
+        ]
+      ],
+      "profile": "equilibrada",
+      "model": {
+        "model": "scientific",
+        "k_up": 6.0,
+        "k_down": 2.5,
+        "power": 1.0,
+        "k_aeb": 0.0,
+        "class_weights": {
+          "1": 1.0,
+          "2": 2.0,
+          "3": 5.0
+        },
+        "exposure": "half_each_endpoint"
+      },
+      "stats": {
+        "distance_m": 4790.54,
+        "ascent_m": 35.76,
+        "descent_m": 226.11,
+        "risk_percent": {
+          "1": 74.03,
+          "2": 25.97,
+          "3": 0.0
+        },
+        "max_abs_angle_deg": 9.946660347155508,
+        "p95_abs_angle_deg": 8.61229742372182,
+        "geology": {
+          "units": [],
+          "unique_geologic_units": 0,
+          "center_mapped_pct": 0.0,
+          "aeb_touched_pct": 0.0
+        },
+        "expanded_nodes": 1859,
+        "weighted_cost_m": 7231.080243722436
+      },
+      "resources": {
+        "vehicle": "science",
+        "parameters": {
+          "mass_kg": 1025,
+          "max_angle_deg": 12,
+          "speed_m_min": 35,
+          "crr": 0.08,
+          "aux_kw": 0.11,
+          "efficiency": 0.65
+        },
+        "total_mass_kg": 1027.6,
+        "g_m_s2": 3.721,
+        "max_abs_grade": 0.21255656167002213,
+        "instrument_kw": 0,
+        "equipment_kg": 2.6,
+        "travel_min": 136.87269675657416,
+        "science_min": 0,
+        "potential_j": 136743.9367205078,
+        "rolling_j": 1465408.212349295,
+        "drive_kwh": 0.6846804055853858,
+        "aux_kwh": 0.2509332773870526,
+        "instrument_kwh": 0.0,
+        "electric_kwh": 0.9356136829724384,
+        "scope": "conceptual_rover"
+      }
+    },
+    {
+      "case": "reference",
+      "points": [
+        [
+          371,
+          563
+        ],
+        [
+          340,
+          594
+        ]
+      ],
+      "profile": "equilibrada",
+      "model": {
+        "model": "scientific",
+        "k_up": 6.0,
+        "k_down": 2.5,
+        "power": 1.0,
+        "k_aeb": 0.0,
+        "class_weights": {
+          "1": 1.0,
+          "2": 2.0,
+          "3": 5.0
+        },
+        "exposure": "half_each_endpoint"
+      },
+      "stats": {
+        "distance_m": 4790.54,
+        "ascent_m": 35.76,
+        "descent_m": 226.11,
+        "risk_percent": {
+          "1": 74.03,
+          "2": 25.97,
+          "3": 0.0
+        },
+        "max_abs_angle_deg": 9.946660347155508,
+        "p95_abs_angle_deg": 8.61229742372182,
+        "geology": {
+          "units": [],
+          "unique_geologic_units": 0,
+          "center_mapped_pct": 0.0,
+          "aeb_touched_pct": 0.0
+        },
+        "expanded_nodes": 1837,
+        "weighted_cost_m": 7231.080243722436
+      },
+      "resources": {
+        "vehicle": "scout",
+        "parameters": {
+          "mass_kg": 180,
+          "max_angle_deg": 10,
+          "speed_m_min": 50,
+          "crr": 0.07,
+          "aux_kw": 0.06,
+          "efficiency": 0.65
+        },
+        "total_mass_kg": 182.6,
+        "g_m_s2": 3.721,
+        "max_abs_grade": 0.17632698070846498,
+        "instrument_kw": 0,
+        "equipment_kg": 2.6,
+        "travel_min": 95.81088772960192,
+        "science_min": 0,
+        "potential_j": 24298.79607353516,
+        "rolling_j": 227847.01939286554,
+        "drive_kwh": 0.10775462199418834,
+        "aux_kwh": 0.09581088772960192,
+        "instrument_kwh": 0.0,
+        "electric_kwh": 0.20356550972379026,
+        "scope": "conceptual_rover"
+      }
+    },
+    {
+      "case": "reference",
+      "points": [
+        [
+          371,
+          563
+        ],
+        [
+          340,
+          594
+        ]
+      ],
+      "profile": "equilibrada",
+      "model": {
+        "model": "scientific",
+        "k_up": 6.0,
+        "k_down": 2.5,
+        "power": 1.0,
+        "k_aeb": 0.0,
+        "class_weights": {
+          "1": 1.0,
+          "2": 2.0,
+          "3": 5.0
+        },
+        "exposure": "half_each_endpoint"
+      },
+      "stats": {
+        "distance_m": 5048.9,
+        "ascent_m": 36.16,
+        "descent_m": 226.51,
+        "risk_percent": {
+          "1": 73.38,
+          "2": 26.62,
+          "3": 0.0
+        },
+        "max_abs_angle_deg": 7.991776130048158,
+        "p95_abs_angle_deg": 6.475527286672596,
+        "geology": {
+          "units": [],
+          "unique_geologic_units": 0,
+          "center_mapped_pct": 0.0,
+          "aeb_touched_pct": 0.0
+        },
+        "expanded_nodes": 2066,
+        "weighted_cost_m": 7570.894140729751
+      },
+      "resources": {
+        "vehicle": "cargo",
+        "parameters": {
+          "mass_kg": 1600,
+          "max_angle_deg": 8,
+          "speed_m_min": 22,
+          "crr": 0.09,
+          "aux_kw": 0.14,
+          "efficiency": 0.65
+        },
+        "total_mass_kg": 1602.6,
+        "g_m_s2": 3.721,
+        "max_abs_grade": 0.14054083470239145,
+        "instrument_kw": 0,
+        "equipment_kg": 2.6,
+        "travel_min": 229.49545713583683,
+        "science_min": 0,
+        "potential_j": 215605.2796234863,
+        "rolling_j": 2709717.9720999785,
+        "drive_kwh": 1.2501381417621644,
+        "aux_kwh": 0.5354893999836193,
+        "instrument_kwh": 0.0,
+        "electric_kwh": 1.7856275417457836,
+        "scope": "conceptual_rover"
+      }
+    },
+    {
+      "case": "reference",
+      "points": [
+        [
+          371,
+          563
+        ],
+        [
+          340,
+          594
+        ]
+      ],
+      "profile": "equilibrada",
+      "model": {
+        "model": "scientific",
+        "k_up": 6.0,
+        "k_down": 2.5,
+        "power": 1.0,
+        "k_aeb": 0.0,
+        "class_weights": {
+          "1": 1.0,
+          "2": 2.0,
+          "3": 5.0
+        },
+        "exposure": "half_each_endpoint"
+      },
+      "stats": {
+        "distance_m": 5048.9,
+        "ascent_m": 36.16,
+        "descent_m": 226.51,
+        "risk_percent": {
+          "1": 73.38,
+          "2": 26.62,
+          "3": 0.0
+        },
+        "max_abs_angle_deg": 7.991776130048158,
+        "p95_abs_angle_deg": 6.475527286672596,
+        "geology": {
+          "units": [],
+          "unique_geologic_units": 0,
+          "center_mapped_pct": 0.0,
+          "aeb_touched_pct": 0.0
+        },
+        "expanded_nodes": 2066,
+        "weighted_cost_m": 7570.894140729751
+      },
+      "resources": {
+        "vehicle": "eva",
+        "parameters": {
+          "mass_kg": 180,
+          "max_angle_deg": 8,
+          "speed_m_min": 35,
+          "crr": null,
+          "aux_kw": 0.25,
+          "efficiency": null
+        },
+        "total_mass_kg": 182.6,
+        "g_m_s2": 3.721,
+        "max_abs_grade": 0.14054083470239145,
+        "instrument_kw": 0,
+        "equipment_kg": 2.6,
+        "travel_min": 144.254287342526,
+        "science_min": 0,
+        "potential_j": 24566.032733837892,
+        "rolling_j": null,
+        "drive_kwh": null,
+        "aux_kwh": 0.6010595305938583,
+        "instrument_kwh": 0.0,
+        "electric_kwh": 0.6010595305938583,
+        "scope": "auxiliary_and_instruments_only"
+      }
+    },
+    {
+      "case": "aeb_example",
+      "points": [
+        [
+          483,
+          210
+        ],
+        [
+          483,
+          220
+        ]
+      ],
+      "profile": "conservadora",
+      "model": {
+        "model": "scientific",
+        "k_up": 10.0,
+        "k_down": 4.0,
+        "power": 1.2,
+        "k_aeb": 0.0,
+        "class_weights": {
+          "1": 1.0,
+          "2": 3.0,
+          "3": 8.0
+        },
+        "exposure": "half_each_endpoint"
+      },
+      "stats": {
+        "distance_m": 999.1,
+        "ascent_m": 2.54,
+        "descent_m": 42.29,
+        "risk_percent": {
+          "1": 100.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "max_abs_angle_deg": 6.349140462099882,
+        "p95_abs_angle_deg": 6.349140462099882,
+        "geology": {
+          "units": [
+            "NHjf2",
+            "cr"
+          ],
+          "unique_geologic_units": 2,
+          "center_mapped_pct": 99.99999999999999,
+          "aeb_touched_pct": 39.99999999999999
+        },
+        "expanded_nodes": 19,
+        "weighted_cost_m": 1108.9524470851272
+      },
+      "resources": {
+        "vehicle": "science",
+        "parameters": {
+          "mass_kg": 1025,
+          "max_angle_deg": 12,
+          "speed_m_min": 35,
+          "crr": 0.08,
+          "aux_kw": 0.11,
+          "efficiency": 0.65
+        },
+        "total_mass_kg": 1027.6,
+        "g_m_s2": 3.721,
+        "max_abs_grade": 0.21255656167002213,
+        "instrument_kw": 0,
+        "equipment_kg": 2.6,
+        "travel_min": 28.545803971812933,
+        "science_min": 0,
+        "potential_j": 9731.01675546875,
+        "rolling_j": 305621.62184035865,
+        "drive_kwh": 0.1347660848700117,
+        "aux_kwh": 0.05233397394832371,
+        "instrument_kwh": 0.0,
+        "electric_kwh": 0.1871000588183354,
+        "scope": "conceptual_rover"
+      }
+    },
+    {
+      "case": "aeb_example",
+      "points": [
+        [
+          483,
+          210
+        ],
+        [
+          483,
+          220
+        ]
+      ],
+      "profile": "conservadora",
+      "model": {
+        "model": "scientific",
+        "k_up": 10.0,
+        "k_down": 4.0,
+        "power": 1.2,
+        "k_aeb": 1.8,
+        "class_weights": {
+          "1": 1.0,
+          "2": 3.0,
+          "3": 8.0
+        },
+        "exposure": "half_each_endpoint"
+      },
+      "stats": {
+        "distance_m": 1081.91,
+        "ascent_m": 2.12,
+        "descent_m": 41.87,
+        "risk_percent": {
+          "1": 100.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "max_abs_angle_deg": 6.349140462099882,
+        "p95_abs_angle_deg": 6.349140462099882,
+        "geology": {
+          "units": [
+            "NHjf2",
+            "cr"
+          ],
+          "unique_geologic_units": 2,
+          "center_mapped_pct": 100.0,
+          "aeb_touched_pct": 0.0
+        },
+        "expanded_nodes": 22,
+        "weighted_cost_m": 1189.1703364709833
+      },
+      "resources": {
+        "vehicle": "science",
+        "parameters": {
+          "mass_kg": 1025,
+          "max_angle_deg": 12,
+          "speed_m_min": 35,
+          "crr": 0.08,
+          "aux_kw": 0.11,
+          "efficiency": 0.65
+        },
+        "total_mass_kg": 1027.6,
+        "g_m_s2": 3.721,
+        "max_abs_grade": 0.21255656167002213,
+        "instrument_kw": 0,
+        "equipment_kg": 2.6,
+        "travel_min": 30.911848868769656,
+        "science_min": 0,
+        "potential_j": 8110.4253234375,
+        "rolling_j": 330953.34763336997,
+        "drive_kwh": 0.14489904827213995,
+        "aux_kwh": 0.0566717229260777,
+        "instrument_kwh": 0.0,
+        "electric_kwh": 0.20157077119821765,
+        "scope": "conceptual_rover"
+      }
+    }
+  ]
+}

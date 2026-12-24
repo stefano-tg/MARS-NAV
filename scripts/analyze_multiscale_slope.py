@@ -1,17 +1,19 @@
 """Compare slopes on the V9 footprint and along a fixed projected polyline."""
 
 import argparse
-from hashlib import sha256
+import itertools
 import json
+from hashlib import sha256
 from pathlib import Path
+
 import numpy as np
 import rasterio
 from rasterio.enums import Resampling
 from scipy.ndimage import gaussian_filter
 
-from backend.app.v9_api import DEM, RISK, ROOT
 from backend.app.routing.engine import calculate_route
-from scripts.experiment_c1 import HASHES, CASES
+from backend.app.v9_api import DEM, RISK, ROOT
+from scripts.experiment_c1 import CASES, HASHES
 
 NATIVE = ROOT / "data/raw/jezero_ctx/M20_JezeroCrater_CTXDEM_20m.tif"
 
@@ -38,17 +40,17 @@ def distribution(s):
     vals = s[np.isfinite(s)]
     if not vals.size:
         raise ValueError("No finite slopes")
-    return dict(
-        cells=int(vals.size),
-        percentiles_deg=dict(
+    return {
+        "cells": int(vals.size),
+        "percentiles_deg": dict(
             zip(
                 ("p50", "p90", "p95", "p99"),
                 np.percentile(vals, [50, 90, 95, 99]).tolist(),
             )
         ),
-        max_deg=float(vals.max()),
-        above_15_pct=100 * float(np.mean(vals > 15)),
-    )
+        "max_deg": float(vals.max()),
+        "above_15_pct": 100 * float(np.mean(vals > 15)),
+    }
 
 
 def split_segment(a, b, t):
@@ -65,7 +67,7 @@ def split_segment(a, b, t):
     length = float(np.hypot(b[0] - a[0], b[1] - a[1]))
     # Coalesce near-identical x/y intersections at exact grid corners.
     cuts = sorted({round(f, 10) for f in cuts})
-    for lo, hi in zip(cuts, cuts[1:]):
+    for lo, hi in itertools.pairwise(cuts):
         mid = (lo + hi) / 2
         yield (
             (int(np.floor(y + mid * (v - y))), int(np.floor(x + mid * (u - x)))),
@@ -76,20 +78,20 @@ def split_segment(a, b, t):
 def exposure(xy, s, t):
     codes = classes(s)
     lengths = np.zeros(5)
-    for a, b in zip(xy, xy[1:]):
+    for a, b in itertools.pairwise(xy):
         for cell, length in split_segment(a, b, t):
             lengths[codes[cell]] += length
     if not lengths.sum():
         raise ValueError("Zero length")
-    return dict(
-        distance_m=float(lengths.sum()),
-        class_pct=dict(
+    return {
+        "distance_m": float(lengths.sum()),
+        "class_pct": dict(
             zip(
                 ("unknown", "low", "moderate", "high", "restricted"),
                 (100 * lengths / lengths.sum()).tolist(),
             )
         ),
-    )
+    }
 
 
 def native_slope(file, grid, expected):
@@ -132,18 +134,19 @@ def run(native=NATIVE):
             grids["20m"] = native_slope(native, ds, z)
         base = calculate_route(risk, z, *CASES["reference"], *ds.res, "equilibrada")
         xy = [ds.xy(r, c) for r, c in base.path]
-        report = dict(
-            source_v9=HASHES,
-            reference="V9 equilibrada (371,563) to (340,594)",
-            native_sha256=sha256(native.read_bytes()).hexdigest()
+        report = {
+            "source_v9": HASHES,
+            "reference": "V9 equilibrada (371,563) to (340,594)",
+            "native_sha256": sha256(native.read_bytes()).hexdigest()
             if native.exists()
             else None,
-            grids={},
-        )
+            "grids": {},
+        }
         for name, (s, tr) in grids.items():
-            report["grids"][name] = dict(
-                region=distribution(s), fixed_path=exposure(xy, s, tr)
-            )
+            report["grids"][name] = {
+                "region": distribution(s),
+                "fixed_path": exposure(xy, s, tr),
+            }
         return report
 
 

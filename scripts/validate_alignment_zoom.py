@@ -78,17 +78,17 @@ def read_data():
     }
 
 
-def select_landmarks(hill, ortho):
+def select_landmarks(hill, ortho, label="HiRISE", minimum=MIN_POINTS):
     pairs = []
     pending = None
     fig, axes = plt.subplots(1, 2, figsize=(15, 8), constrained_layout=True)
     ax_dem, ax_ortho = axes
-    for ax, im, name in zip(axes, [hill, ortho], ['DEM: sombreado del relieve', 'HiRISE: ortoimagen alineada']):
+    for ax, im, name in zip(axes, [hill, ortho], ['DEM: sombreado del relieve', f'{label}: ortoimagen']):
         ax.imshow(im, cmap='gray', origin='upper', interpolation='nearest')
         ax.set_title(name, fontsize=12)
         ax.set_xlabel('Columna (píxeles)')
         ax.set_ylabel('Fila (píxeles)')
-    info = fig.suptitle('Rueda: zoom en cada imagen · R: restablecer · DEM → HiRISE · Enter: terminar', fontsize=11)
+    info = fig.suptitle(f'Rueda: zoom en cada imagen · R: restablecer · DEM → {label} · Enter: terminar', fontsize=11)
     annotations = []
 
     def redraw():
@@ -104,7 +104,7 @@ def select_landmarks(hill, ortho):
                                            bbox={'facecolor': '#111111', 'alpha': .65, 'edgecolor': 'none', 'pad': 1}))
         if pending is not None:
             annotations.extend(ax_dem.plot(pending[0], pending[1], 'o', ms=9, mfc='none', mec='#00e5ff', mew=2))
-        info.set_text(f'Pares: {len(pairs)} · ' + ('Ahora clic en HiRISE (derecha)' if pending is not None
+        info.set_text(f'Pares: {len(pairs)} · ' + (f'Ahora clic en {label} (derecha)' if pending is not None
                            else 'Selecciona punto en DEM (izquierda)') + ' · Rueda: zoom · R: reiniciar zoom · Enter: terminar · Backspace: deshacer')
         fig.canvas.draw_idle()
 
@@ -135,8 +135,8 @@ def select_landmarks(hill, ortho):
             if pending is not None:
                 print('Completa el par pendiente en la imagen derecha antes de finalizar.')
                 return
-            if len(pairs) < MIN_POINTS:
-                print(f'Selecciona al menos {MIN_POINTS} pares (actual: {len(pairs)}).')
+            if len(pairs) < minimum:
+                print(f'Selecciona al menos {minimum} pares (actual: {len(pairs)}).')
                 return
             plt.close(fig)
 
@@ -174,8 +174,8 @@ def select_landmarks(hill, ortho):
     fig.canvas.mpl_connect('key_press_event', on_key_zoom)
     redraw()
     plt.show(block=True)
-    if len(pairs) < MIN_POINTS:
-        raise RuntimeError(f'Se necesitan al menos {MIN_POINTS} pares. Solo se marcaron {len(pairs)}.')
+    if len(pairs) < minimum:
+        raise RuntimeError(f'Se necesitan al menos {minimum} pares. Solo se marcaron {len(pairs)}.')
     return np.asarray(pairs, dtype=np.float64)
 
 
