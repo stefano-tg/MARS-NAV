@@ -2,6 +2,10 @@
 
 **Bitácora de ingeniería del 24 de diciembre de 2026.** La rama `experimental/espace-2027` conserva la referencia [V9](https://github.com/stefano-tg/MARS-NAV/commit/f22f4e6f045195e9f97f9145433cf7de4ecf2786) como control. La base de la rama es `47d37ec`, que solo modificó el README respecto a esa revisión. No se ha solicitado fusionar ni desplegar. Las magnitudes siguientes corresponden a rutas calculadas en una malla de ocho vecinos y a ensayos sintéticos. Ninguna constituye validación operacional.
 
+## Contraste con datos de la misión
+
+[Perseverance, soles 13–2072](PERSEVERANCE.md) recoge el ensayo posterior con líneas NASA/JPL, controles PDS y la verificación 2D y 3D.
+
 ## Reproducir
 
 Usar un entorno virtual separado, Python 3.12 y Node 24. Desde la raíz del repositorio, en esta rama, con el entorno activo:
@@ -42,10 +46,10 @@ Abrir [el laboratorio local](http://127.0.0.1:5173/v9.html) en el puerto de Vite
 
 [Resultados de las variantes y de las plataformas](routes.json). Para (371,563) → (340,594), sin límite de vehículo, la equilibrada pasa de 4732,01 m en `grade_guide` a 4849,08 m al añadir descenso. Con el modelo completo y el rover científico mide 4790,54 m frente a 5048,90 m con el logístico. Con 2,6 kg de equipo, sin paradas y bajo estos supuestos, sus consumos modelados son 0,936 y 1,786 kWh. No se pueden comparar como mediciones de plataformas reales.
 
-La referencia carece de cobertura SIM 3464 en los centros recorridos. El ejemplo adicional (483,210) → (483,220) se escogió tras buscar deliberadamente un caso sensible a Aeb. Con el rover científico y el perfil conservador, la distancia pasa de 999,10 a 1081,91 m al activar la hipótesis y la fracción de recorrido en celdas tocadas por Aeb pasa de 40 % a 0 %. Ilustra el comportamiento del algoritmo. No es una muestra representativa. El contraste completo con la traza real de Perseverance sigue pendiente.
+La referencia carece de cobertura SIM 3464 en los centros recorridos. El ejemplo adicional (483,210) → (483,220) se escogió tras buscar deliberadamente un caso sensible a Aeb. Con el rover científico y el perfil conservador, la distancia pasa de 999,10 a 1081,91 m al activar la hipótesis y la fracción de recorrido en celdas tocadas por Aeb pasa de 40 % a 0 %. Ilustra el comportamiento del algoritmo. No es una muestra representativa.
 
 ## Registro de verificación y asistencia
 
 - ChatGPT Codex de OpenAI ayudó en auditoría, código, pruebas y análisis. Parámetros conceptuales tomados de la guía técnica del proyecto, secciones de costes y vehículos, y de los supuestos previos de V9. El control k = 20 y el caso ilustrativo Aeb son decisiones del experimento. Los identificadores SHA-256 de los rásteres constan en los JSON.
-- Python 3.12.16, NumPy 2.3.5, Rasterio 1.5.2, SciPy 1.17.0, FastAPI 0.141.1, Node 24.24.0. Se ejecutaron 29 pruebas, el control C1 de 54 ejecuciones y la compilación Vite. Se ensayó React con DOM simulado y API HTTP local, cambiando de explorador, activando Aeb y comprobando dos exportaciones JSON. No se comprobó renderizado WebGL real.
+- Python 3.12.16, NumPy 2.3.5, Rasterio 1.5.2, SciPy 1.17.0, FastAPI 0.141.1, Node 24.24.0. Se ejecutaron 29 pruebas, el control C1 de 54 ejecuciones y la compilación Vite. Se ensayó React con DOM simulado y API HTTP local, cambiando de explorador, activando Aeb y comprobando dos exportaciones JSON. La verificación de WebGL se realizó en el [ensayo posterior](PERSEVERANCE.md).
 - Verificación de autores pendiente. Anotar fecha, revisor, versión, observaciones y decisiones de sensibilidad, contraste cartográfico y validación externa antes de usar las cifras. Este registro técnico no es texto para insertar en el manuscrito.
