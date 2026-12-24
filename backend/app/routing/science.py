@@ -140,8 +140,8 @@ def diagnostics(path, grid, geo=None):
         result["geology"] = dict(
             units=sorted(units),
             unique_geologic_units=len(units),
-            center_mapped_pct=100 * mapped / distance if distance else None,
-            aeb_touched_pct=100 * touched / distance if distance else None,
+            center_mapped_pct=min(100.0, 100 * mapped / distance) if distance else None,
+            aeb_touched_pct=min(100.0, 100 * touched / distance) if distance else None,
         )
     return result
 
