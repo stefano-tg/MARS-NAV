@@ -4,6 +4,8 @@
 
 ## Contraste con datos de la misión
 
+[Orientación del chasis y relieve CTX](ATTITUDE.md) compara 551 posiciones con PLACES y estudia los desacuerdos del umbral de 15° y del sol 1454.
+
 [Pendiente longitudinal y transversal](DIRECTION.md) analiza las 48 posiciones restringidas a 20 m y el efecto de añadir un filtro por dirección a los cuatro casos de C4.
 
 [Perseverance, soles 13–2072](PERSEVERANCE.md) recoge el ensayo posterior con líneas NASA/JPL, controles PDS y la verificación 2D y 3D.
