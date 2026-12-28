@@ -4,6 +4,8 @@
 
 ## Contraste con datos de la misión
 
+[HiRISE y las 21 discrepancias de CTX](HIRISE.md) compara la inclinación del chasis con 481 posiciones de cobertura común y separa el efecto de promediar el relieve.
+
 [Orientación del chasis y relieve CTX](ATTITUDE.md) compara 551 posiciones con PLACES y estudia los desacuerdos del umbral de 15° y del sol 1454.
 
 [Pendiente longitudinal y transversal](DIRECTION.md) analiza las 48 posiciones restringidas a 20 m y el efecto de añadir un filtro por dirección a los cuatro casos de C4.
