@@ -1,0 +1,644 @@
+{
+  "native_sha256": "ba7f706ea1b5d63a562f28a7dcf7a7f3c79bce7f048e6974b57e8a33c30d1ba2",
+  "inputs": {
+    "scale.json": "57e213af44e17956d22f96357380c482be583847d3252f42aecea703611dd8e3",
+    "waypoints.csv": "25e6cc7cc8b9595aa8953af53830ff76035a5451b641bf8f455e3655417301e7",
+    "contrast.json": "62f8945174b63008cd4ed560b5f82c719c70a9b2e676ddba669ed48d2ab5faf5"
+  },
+  "source_jpl": {
+    "M20_traverse.json": [
+      "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_traverse.json",
+      "529fd1cc12542ca019877ed98f8b8b616fcf5e32071feab5e292ac5ef1453387"
+    ],
+    "M20_waypoints.json": [
+      "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json",
+      "81773ca36b97779769ddd2b74b7d9e7449810a14c044b9504f24789075d3a15d"
+    ]
+  },
+  "limits_deg": {
+    "maximum": 15,
+    "long": 12,
+    "cross_scenarios": [
+      8,
+      12,
+      15
+    ]
+  },
+  "points": {
+    "n": 48,
+    "distinct_cells": 31,
+    "by_span": {
+      "5": {
+        "L": 31,
+        "T": 14,
+        "LT": 1,
+        "within": 1,
+        "undefined": 1
+      },
+      "20": {
+        "L": 28,
+        "T": 15,
+        "LT": 3,
+        "within": 1,
+        "undefined": 1
+      },
+      "40": {
+        "L": 27,
+        "T": 15,
+        "LT": 4,
+        "within": 1,
+        "undefined": 1
+      }
+    },
+    "full_20m": {
+      "L": 19,
+      "T": 7,
+      "LT": 1,
+      "within": 0,
+      "undefined": 0
+    },
+    "under_1m": [
+      1154,
+      1195
+    ],
+    "changed_screen": [
+      1150,
+      1189,
+      1254,
+      1283,
+      1294,
+      1549,
+      1584,
+      1590
+    ],
+    "changed_joint_pass": [
+      1150,
+      1549
+    ],
+    "joint_within_by_cross": {
+      "8": 0,
+      "12": 1,
+      "15": 9
+    },
+    "joint_within_full_20m": {
+      "8": 0,
+      "12": 0,
+      "15": 2
+    }
+  },
+  "jpl": {
+    "mission": {
+      "edges": {
+        "length_m": 45144.13047538901,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 15.30658414766294,
+          "abs_max_deg": 31.387796866741734
+        },
+        "longitudinal": {
+          "abs_p95_deg": 12.666419425365929,
+          "abs_max_deg": 31.387763078139233
+        },
+        "transverse": {
+          "abs_p95_deg": 12.231807127564249,
+          "abs_max_deg": 28.552814053779308
+        },
+        "maximum_gt15_m": 2655.610025932851,
+        "long_gt12_m": 2832.4160281448753,
+        "transverse_gt12_m": 2473.6248095410383,
+        "both_gt12_m": 32.19163760812723,
+        "inside15_either_gt12_m": 2705.9936634075775,
+        "outside15_both_le12_m": 87.75448926264198,
+        "outside15_long_only_m": 1287.1789419756064,
+        "outside15_cross_only_m": 1248.4849570864753,
+        "outside15_both_gt12_m": 32.19163760812723
+      },
+      "centered20": {
+        "length_m": 45144.13047538901,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 15.30658414766294,
+          "abs_max_deg": 31.387796866741734
+        },
+        "longitudinal": {
+          "abs_p95_deg": 12.589368330058646,
+          "abs_max_deg": 30.504969641346648
+        },
+        "transverse": {
+          "abs_p95_deg": 12.21744639358727,
+          "abs_max_deg": 19.293923709501243
+        },
+        "maximum_gt15_m": 2655.610025932851,
+        "long_gt12_m": 2781.883128775936,
+        "transverse_gt12_m": 2429.140983111359,
+        "both_gt12_m": 31.302624710296897,
+        "inside15_either_gt12_m": 2632.8985995006933,
+        "outside15_both_le12_m": 108.78713825654681,
+        "outside15_long_only_m": 1275.6701341964833,
+        "outside15_cross_only_m": 1239.850128769524,
+        "outside15_both_gt12_m": 31.302624710296897
+      },
+      "v9_plan": {
+        "length_m": 23735.834159491256,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 9.551721583908341,
+          "abs_max_deg": 18.813912633208986
+        },
+        "longitudinal": {
+          "abs_p95_deg": 7.112276116008829,
+          "abs_max_deg": 18.28616089586301
+        },
+        "transverse": {
+          "abs_p95_deg": 8.279224337535721,
+          "abs_max_deg": 13.319670874176566
+        },
+        "maximum_gt15_m": 99.99999999275246,
+        "long_gt12_m": 99.99999999275246,
+        "transverse_gt12_m": 50.10038345509692,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 50.10038345509692,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 99.99999999275246,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0
+      }
+    },
+    "hawksbill": {
+      "edges": {
+        "length_m": 431.33995061974326,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 7.762383725447262,
+          "abs_max_deg": 7.762383725447262
+        },
+        "longitudinal": {
+          "abs_p95_deg": 6.571384670394277,
+          "abs_max_deg": 7.762346125971492
+        },
+        "transverse": {
+          "abs_p95_deg": 4.179996090716491,
+          "abs_max_deg": 7.258231219567551
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0
+      },
+      "centered20": {
+        "length_m": 431.33995061974326,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 7.762383725447262,
+          "abs_max_deg": 7.762383725447262
+        },
+        "longitudinal": {
+          "abs_p95_deg": 7.260454192309909,
+          "abs_max_deg": 7.719085210597157
+        },
+        "transverse": {
+          "abs_p95_deg": 3.886038269786566,
+          "abs_max_deg": 4.579609779717873
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0
+      },
+      "v9_plan": {
+        "length_m": 482.51385600109967,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 7.60095109736415,
+          "abs_max_deg": 7.762383725447262
+        },
+        "longitudinal": {
+          "abs_p95_deg": 7.600369745977721,
+          "abs_max_deg": 7.739821282267317
+        },
+        "transverse": {
+          "abs_p95_deg": 3.7363872087031327,
+          "abs_max_deg": 4.880722801050399
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0
+      }
+    },
+    "single_drive": {
+      "edges": {
+        "length_m": 99.41679966494726,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 3.1116606442271015,
+          "abs_max_deg": 5.236212270897923
+        },
+        "longitudinal": {
+          "abs_p95_deg": 2.4768826368913945,
+          "abs_max_deg": 3.6738632597624745
+        },
+        "transverse": {
+          "abs_p95_deg": 2.549335771336798,
+          "abs_max_deg": 4.489364681177773
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0
+      },
+      "centered20": {
+        "length_m": 99.41679966494726,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 3.1116606442271015,
+          "abs_max_deg": 5.236212270897923
+        },
+        "longitudinal": {
+          "abs_p95_deg": 2.3767681733954658,
+          "abs_max_deg": 3.7080221158732907
+        },
+        "transverse": {
+          "abs_p95_deg": 2.1802930271800802,
+          "abs_max_deg": 3.786731219424548
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0
+      },
+      "v9_plan": {
+        "length_m": 141.3160995981396,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 2.8928676910724325,
+          "abs_max_deg": 2.8928676910724325
+        },
+        "longitudinal": {
+          "abs_p95_deg": 1.5444339188073004,
+          "abs_max_deg": 1.5444339188073004
+        },
+        "transverse": {
+          "abs_p95_deg": 2.6159375351137353,
+          "abs_max_deg": 2.6159375351137353
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0
+      }
+    }
+  },
+  "plans": {
+    "reference": {
+      "100m_sigma1": {
+        "length_m": 4790.5443864800645,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 11.571533875346582,
+          "abs_max_deg": 15.989151128569183
+        },
+        "longitudinal": {
+          "abs_p95_deg": 10.185749344760975,
+          "abs_max_deg": 15.417208766341796
+        },
+        "transverse": {
+          "abs_p95_deg": 8.227163723894716,
+          "abs_max_deg": 12.10727116350747
+        },
+        "maximum_gt15_m": 19.999999998666034,
+        "long_gt12_m": 84.46980871895977,
+        "transverse_gt12_m": 20.00000000375462,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 84.46980872404835,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 19.999999998666034,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 9.946660347141245
+      },
+      "100m_raw": {
+        "length_m": 4790.5443864800645,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 12.10723158555339,
+          "abs_max_deg": 17.951657375672948
+        },
+        "longitudinal": {
+          "abs_p95_deg": 8.800628502388086,
+          "abs_max_deg": 17.15577097873765
+        },
+        "transverse": {
+          "abs_p95_deg": 8.638126581169535,
+          "abs_max_deg": 12.10727116350747
+        },
+        "maximum_gt15_m": 56.568544462426104,
+        "long_gt12_m": 85.87377370186803,
+        "transverse_gt12_m": 20.00000000375462,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 49.30522924319655,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 56.568544462426104,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 9.556604004904525
+      },
+      "20m": {
+        "length_m": 4998.965363437814,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 7.557051300295868,
+          "abs_max_deg": 9.594594812504303
+        },
+        "longitudinal": {
+          "abs_p95_deg": 7.432779725250485,
+          "abs_max_deg": 9.52162895834206
+        },
+        "transverse": {
+          "abs_p95_deg": 4.688849809866566,
+          "abs_max_deg": 6.369508741560813
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 10.444063222037936
+      }
+    },
+    "mission": {
+      "100m_sigma1": {
+        "length_m": 17305.728801733472,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 11.2069211100821,
+          "abs_max_deg": 21.209523337067612
+        },
+        "longitudinal": {
+          "abs_p95_deg": 7.878493680133536,
+          "abs_max_deg": 15.679791769505018
+        },
+        "transverse": {
+          "abs_p95_deg": 8.749464087038515,
+          "abs_max_deg": 16.720416098799163
+        },
+        "maximum_gt15_m": 323.43136390999325,
+        "long_gt12_m": 260.11297825129105,
+        "transverse_gt12_m": 223.2592140468169,
+        "both_gt12_m": 119.94082839059962,
+        "inside15_either_gt12_m": 39.99999999751516,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 100.17214986317629,
+        "outside15_cross_only_m": 103.31838565621733,
+        "outside15_both_gt12_m": 119.94082839059962,
+        "own_grid_max_abs_secant_deg": 11.623091418800737
+      },
+      "100m_raw": {
+        "length_m": 19704.308683391126,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 8.391850192972276,
+          "abs_max_deg": 15.028979740302043
+        },
+        "longitudinal": {
+          "abs_p95_deg": 6.939350241274441,
+          "abs_max_deg": 12.221225496125314
+        },
+        "transverse": {
+          "abs_p95_deg": 6.675567045703956,
+          "abs_max_deg": 14.016493681153548
+        },
+        "maximum_gt15_m": 19.999999998666034,
+        "long_gt12_m": 2.1524663639852157,
+        "transverse_gt12_m": 120.36941591846923,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 102.52188228378841,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 19.999999998666034,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 9.375193091570262
+      },
+      "20m": {
+        "length_m": 20483.860018001258,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 7.617434856167812,
+          "abs_max_deg": 14.066576359391014
+        },
+        "longitudinal": {
+          "abs_p95_deg": 6.370089761386876,
+          "abs_max_deg": 12.391368090668925
+        },
+        "transverse": {
+          "abs_p95_deg": 4.55773370337658,
+          "abs_max_deg": 11.729963440652572
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 14.142135623730951,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 14.142135623730951,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 11.814773676213509
+      }
+    },
+    "hawksbill": {
+      "100m_sigma1": {
+        "length_m": 482.51385600109967,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 7.60095109736415,
+          "abs_max_deg": 7.762383725447262
+        },
+        "longitudinal": {
+          "abs_p95_deg": 7.600369745977721,
+          "abs_max_deg": 7.739821282267317
+        },
+        "transverse": {
+          "abs_p95_deg": 3.7363872087031327,
+          "abs_max_deg": 4.880722801050399
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 6.0823262221216785
+      },
+      "100m_raw": {
+        "length_m": 482.51385600109967,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 7.60095109736415,
+          "abs_max_deg": 7.762383725447262
+        },
+        "longitudinal": {
+          "abs_p95_deg": 7.600369745977721,
+          "abs_max_deg": 7.739821282267317
+        },
+        "transverse": {
+          "abs_p95_deg": 3.7363872087031327,
+          "abs_max_deg": 4.880722801050399
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 6.0823262221216785
+      },
+      "20m": {
+        "length_m": 454.5584412271571,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 7.60095109736415,
+          "abs_max_deg": 7.762383725447262
+        },
+        "longitudinal": {
+          "abs_p95_deg": 7.600369745977721,
+          "abs_max_deg": 7.739821282267317
+        },
+        "transverse": {
+          "abs_p95_deg": 4.238284899880605,
+          "abs_max_deg": 4.3976132333941536
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 7.997870257373053
+      }
+    },
+    "single_drive": {
+      "100m_sigma1": {
+        "length_m": 141.3160995981396,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 2.8928676910724325,
+          "abs_max_deg": 2.8928676910724325
+        },
+        "longitudinal": {
+          "abs_p95_deg": 1.5444339188073004,
+          "abs_max_deg": 1.5444339188073004
+        },
+        "transverse": {
+          "abs_p95_deg": 2.6159375351137353,
+          "abs_max_deg": 2.6159375351137353
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 0.5953756135740482
+      },
+      "100m_raw": {
+        "length_m": 141.3160995981396,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 2.8928676910724325,
+          "abs_max_deg": 2.8928676910724325
+        },
+        "longitudinal": {
+          "abs_p95_deg": 1.5444339188073004,
+          "abs_max_deg": 1.5444339188073004
+        },
+        "transverse": {
+          "abs_p95_deg": 2.6159375351137353,
+          "abs_max_deg": 2.6159375351137353
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 0.5953756135740482
+      },
+      "20m": {
+        "length_m": 116.5685424949238,
+        "unknown_m": 0.0,
+        "maximum": {
+          "abs_p95_deg": 5.236212270897923,
+          "abs_max_deg": 5.236212270897923
+        },
+        "longitudinal": {
+          "abs_p95_deg": 4.8874873514817425,
+          "abs_max_deg": 4.8874873514817425
+        },
+        "transverse": {
+          "abs_p95_deg": 2.876159523322066,
+          "abs_max_deg": 2.876159523322066
+        },
+        "maximum_gt15_m": 0.0,
+        "long_gt12_m": 0.0,
+        "transverse_gt12_m": 0.0,
+        "both_gt12_m": 0.0,
+        "inside15_either_gt12_m": 0.0,
+        "outside15_both_le12_m": 0.0,
+        "outside15_long_only_m": 0.0,
+        "outside15_cross_only_m": 0.0,
+        "outside15_both_gt12_m": 0.0,
+        "own_grid_max_abs_secant_deg": 3.574940993027795
+      }
+    }
+  }
+}

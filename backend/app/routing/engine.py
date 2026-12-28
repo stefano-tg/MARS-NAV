@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from heapq import heappop, heappush
 from math import hypot, isfinite
 from time import perf_counter
-from typing import Literal, Mapping
+from typing import Callable, Literal, Mapping
 
 import numpy as np
 
@@ -144,6 +144,7 @@ def calculate_route(
     cost_model: CostModel = "v9",
     max_abs_grade: float | None = None,
     aeb_mask: np.ndarray | None = None,
+    step_filter: Callable[[int, int, int, int], bool] | None = None,
 ) -> RouteResult:
 
     """
@@ -163,6 +164,8 @@ def calculate_route(
             exposiciones. Corta siempre minimiza distancia horizontal.
         max_abs_grade: límite opcional de |dz/d|, razón en m/m.
         aeb_mask: máscara booleana opcional, solo para scientific.
+        step_filter: veto experimental adicional (fila, columna, fila destino,
+            columna destino). Debe ser determinista y depender solo del paso.
 
     Retorna:
         RouteResult
@@ -192,6 +195,8 @@ def calculate_route(
         )
 
     symmetric = cost_model == "scientific"
+    if step_filter is not None and not symmetric:
+        raise ValueError("Extra step filters require the scientific model")
     with_descent = cost_model in ("grade_down", "scientific")
     if max_abs_grade is not None and (
         not isfinite(max_abs_grade) or max_abs_grade < 0
@@ -388,6 +393,9 @@ def calculate_route(
             # ----------------------------------
 
             if max_abs_grade is not None and abs(dz) > max_abs_grade * distance:
+                continue
+
+            if step_filter is not None and not step_filter(r, c, nr, nc):
                 continue
 
             if profile == "corta":
