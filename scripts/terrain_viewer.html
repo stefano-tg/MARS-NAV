@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARS NAV · Explorador de pendientes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#112e43;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:25px 24px}header{background:#112e43;color:white;padding:18px 0 24px}header div{max-width:1100px;margin:auto;padding:0 24px}header b{color:#8adfd6;font-size:13px;letter-spacing:.15em}h1{font-size:clamp(24px,4vw,35px);margin:6px 0}header p{color:#d2dee4;margin:0}section,details{background:white;border:1px solid #d8e4e7;border-radius:12px;padding:22px;margin-bottom:16px}summary{cursor:pointer;color:#006a6b;font-weight:700}img{width:100%;display:block}label,small,.sub{font-size:14px;color:#496275}label{display:grid;gap:4px;font-weight:600}select,button{background:white;border:1px solid #aec2ca;border-radius:7px;color:#112e43;font:inherit;min-height:42px;padding:6px 11px;cursor:pointer}select{min-width:0;width:100%}button:hover,button:focus{border-color:#007b7b;background:#e9f5f5}button:disabled{opacity:.38;cursor:default}.controls{display:grid;grid-template-columns:1.2fr 1fr auto auto;gap:10px;align-items:end}.short{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0}.short button{font-size:14px;color:#006a6b;font-weight:600;min-height:34px}.panel{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}h2{font-size:22px;line-height:1.2;margin:0 0 5px}p{margin:10px 0}#chart{margin-top:24px;font-variant-numeric:tabular-nums}.row{display:grid;grid-template-columns:95px 1fr 65px;align-items:center;gap:8px;min-height:39px;font-size:14px}.track{background:#edf2f4;position:relative;border-radius:3px;height:16px}.track:after{position:absolute;height:25px;top:-5px;left:42.85714286%;content:'';border-left:1.5px dashed #b4411f}.bar{background:#7bb9b9;height:100%;border-radius:3px}.row b{text-align:right}.focus{color:#006a6b;font-weight:700}.focus .bar{background:#007b7b}.chassis .bar{background:#b4411f}.ctx .bar{background:#4a687e}.aside{background:#eef5f5;padding:20px;border-radius:9px}.number{font-size:35px;display:block;letter-spacing:-1px}.tag{font-weight:750;color:#006367}.warn{color:#a53313}footer{font-size:13px;color:#496275;padding:0 5px 20px}a{color:#006367}#position{font-variant-numeric:tabular-nums}#notes{font-size:15px;border-top:1px solid #cadae0;margin-top:13px;padding-top:12px}#count{margin-top:8px;display:block}
+@media(max-width:760px){main{padding:14px}header div{padding:0 16px}.panel,.controls{grid-template-columns:1fr 1fr;gap:10px}.panel>*,label{grid-column:1/-1}section,details{padding:15px}.row{grid-template-columns:80px 1fr 54px;font-size:13px;gap:6px}.aside{padding:14px}.number{font-size:28px}.short button{flex-grow:1}}
+</style>
+<header><div><b>MARS NAV &nbsp; / &nbsp; JEZERO</b><h1>El terreno y la inclinación de Perseverance</h1><p>Explora las seis escalas de HiRISE y compáralas con el chasis en cada posición final.</p></div></header>
+<main>
+<details><summary>Ver resultados de las 481 posiciones comunes y las siete franjas</summary><img src="data:image/png;base64,@@FIGURE@@" alt="El menor error absoluto medio corresponde a 5 m, con 1,42 grados. La escala de 5 m obtiene el menor error en cinco de siete franjas."></details>
+<section>
+<div class="controls">
+<label>Grupo de posiciones<select id="filter">
+<option value="common">Seis escalas disponibles</option><option value="alerts">Avisos por cambio de escala</option><option value="disagree">Desacuerdos a 5 m con el chasis</option><option value="silent">Desacuerdos a 5 m sin aviso por escala</option><option value="neighbor">Cambios entre píxeles vecinos</option><option value="missing">Cobertura incompleta</option><option value="all">Todas las posiciones</option>
+</select></label>
+<label>Sol marciano y registro Site/Drive<select id="pick"></select></label>
+<button id="prev" aria-label="Posición anterior">← Anterior</button><button id="next" aria-label="Posición siguiente">Siguiente →</button>
+</div>
+<small id="count" aria-live="polite"></small>
+<div class="short"><button data-sol="474">474 · mejora a 5 m</button><button data-sol="763">763 · mayor error</button><button data-sol="795">795 · sin aviso</button><button data-sol="1454">1454 · cambio de escala</button></div>
+</section>
+<section class="panel" aria-live="polite"><div>
+<h2 id="position"></h2><div class="sub" id="zone"></div>
+<div id="chart"></div>
+<p class="sub">La línea marca 15°. Las barras van de 0° a 35°. Un guion indica que falta una pendiente válida.</p>
+</div>
+<div class="aside"><div class="sub">Diferencia absoluta a 5 m frente al chasis</div><strong class="number" id="error"></strong><p id="compare"></p><p class="tag" id="scale"></p><p id="neighbor"></p><div id="notes"></div></div>
+</section>
+<details><summary>Cómo interpretar los resultados</summary>
+<p>Las 551 posiciones tienen una estimación de orientación del chasis procedente de PDS PLACES. En 481 se dispone de seis pendientes comparables. HiRISE conserva el muestreo nativo a 1 m. Las otras cinco escalas se calculan promediando las elevaciones sobre una rejilla común antes de obtener la pendiente.</p>
+<p>En cada uno de los siete ajustes se reservó una franja de 2 km y se retiraron del ajuste sus sitios compartidos y los 250 m contiguos. Los siete ajustes eligieron 5 m por error absoluto medio. La prueba reutiliza una trayectoria previamente estudiada.</p>
+<p>Hay aviso por escala si alguna estimación supera 15° y otra queda en 15° o menos. El aviso por vecindad usa la celda de 1 m y sus ocho vecinas. Los avisos se calculan sin usar la orientación del rover. Los grupos de desacuerdo comparan después el resultado de 5 m con el chasis. Se usan los valores sin redondear a dos decimales.</p>
+<p>Un sol es un día marciano. Site/Drive identifica el sitio y el desplazamiento en los registros del rover. F1 a F7 recorren las franjas de oeste a este. Los ángulos expresan magnitudes distintas y el corte de 15° es experimental. Este visor es para análisis, sin capacidad de navegación.</p>
+</details>
+<footer>USGS HiRISE TRN y CTX · NASA/JPL MMGIS · PDS PLACES v17.0 · MARS NAV · 28 de diciembre de 2026<br>Los datos y la figura funcionan sin conexión. El enlace a la <a href="https://github.com/stefano-tg/MARS-NAV/blob/experimental/espace-2027/docs/experiments/TERRAIN_SCALES.md" target="_blank" rel="noopener">bitácora técnica</a> requiere internet.</footer>
+</main>
+<script>
+'use strict';
+const rows=@@ROWS@@;
+const el=id=>document.getElementById(id), pick=el('pick'), filter=el('filter');
+const num=v=>Number(v).toFixed(2).replace('.',',')+'°';
+const mismatch=r=>(Number(r.h5)>15)!==(Number(r.chassis)>15);
+const tests={common:r=>r.common==='1',alerts:r=>r.common==='1'&&r.scale==='1',disagree:r=>r.common==='1'&&mismatch(r),silent:r=>r.common==='1'&&mismatch(r)&&r.scale==='0',neighbor:r=>r.common==='1'&&r.neighbor==='1',missing:r=>r.common==='0',all:()=>true};
+let visible=[];
+function load(sol){
+ visible=rows.filter(tests[filter.value]);
+ pick.replaceChildren(...visible.map((r,i)=>new Option('Sol '+r.sol+'  ·  '+r.rmc,i)));
+ pick.selectedIndex=Math.max(0,visible.findIndex(r=>r.sol===sol));
+ show();
+}
+function show(){
+ const idx=pick.selectedIndex,r=visible[idx],valid=r.common==='1';
+ el('prev').disabled=idx===0;el('next').disabled=idx===visible.length-1;
+ el('count').textContent='Posición '+(idx+1)+' de '+visible.length;
+ el('position').textContent='Sol '+r.sol+'  ·  '+r.rmc;
+ el('zone').textContent=valid?'Franja F'+(1+(Number(r.sector_west_m)-4342000)/2000)+'   ·   CTX e HiRISE':'Fuera de la comparación de seis escalas';
+ const chart=el('chart');chart.replaceChildren();
+ for(const [k,title] of [['chassis','Chasis'],['ctx','CTX 20 m'],...['1','2','3','5','10','20'].map(s=>['h'+s,'HiRISE '+s+' m'])]){
+  const row=document.createElement('div');row.className='row '+(k==='h5'?'focus':k);
+  const label=document.createElement('span'); label.textContent=title;
+  const track=document.createElement('div');track.className='track';
+  const bar=document.createElement('div');bar.className='bar';bar.style.width=Math.min(100,Number(r[k])/35*100)+'%';
+  const value=document.createElement('b'); value.textContent=r[k]===''?'—':num(r[k]);
+  track.append(bar);row.append(label,track,value);chart.append(row);
+ }
+ el('error').textContent=valid?num(Math.abs(Number(r.h5)-Number(r.chassis))):'Sin dato';
+ el('compare').textContent=!valid?'Faltan datos para comparar todas las escalas.':mismatch(r)?(Number(r.chassis)>15?'Solo el chasis supera 15° frente a HiRISE de 5 m.':'Solo la pendiente a 5 m supera 15° frente al chasis.'):(Number(r.h5)>15?'Ambos ángulos superan 15°.':'Ambos ángulos son de 15° o menos.');
+ el('scale').className='tag'+(r.scale==='1'?' warn':'');
+ el('scale').textContent=!valid?'Cobertura incompleta':r.scale==='1'?'Aviso por escala. Las seis estimaciones discrepan sobre si se superan 15°.':'Sin aviso por escala. Las seis estimaciones quedan del mismo lado del corte.';
+ el('neighbor').textContent=r.neighbor==='-1'?'El entorno de 3 × 3 está incompleto.':r.neighbor==='1'?'El entorno de 3 × 3 celdas nativas contiene pendientes a ambos lados del corte.':'Las nueve celdas nativas coinciden respecto al corte.';
+ el('notes').textContent='La pendiente describe el relieve y la inclinación describe el chasis. La ausencia de un aviso no garantiza seguridad ni un error pequeño.';
+}
+filter.onchange=()=>load();pick.onchange=show;
+el('prev').onclick=()=>{pick.selectedIndex--;show()};el('next').onclick=()=>{pick.selectedIndex++;show()};
+document.querySelectorAll('[data-sol]').forEach(b=>b.onclick=()=>{filter.value='common';load(b.dataset.sol)});
+load('474');
+</script>
+</html>

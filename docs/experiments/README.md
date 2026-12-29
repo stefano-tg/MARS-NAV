@@ -4,6 +4,8 @@
 
 ## Contraste con datos de la misión
 
+[Seis escalas de HiRISE y avisos espaciales](TERRAIN_SCALES.md) reserva siete franjas geográficas, compara las 481 posiciones comunes y documenta los desacuerdos que quedan sin aviso.
+
 [HiRISE y las 21 discrepancias de CTX](HIRISE.md) compara la inclinación del chasis con 481 posiciones de cobertura común y separa el efecto de promediar el relieve.
 
 [Orientación del chasis y relieve CTX](ATTITUDE.md) compara 551 posiciones con PLACES y estudia los desacuerdos del umbral de 15° y del sol 1454.
